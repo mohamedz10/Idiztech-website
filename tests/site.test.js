@@ -313,18 +313,14 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 7. Animations */
   console.log('\nAnimations');
-  await test('le texte s\'écrit par petits groupes de mots au scroll, avec le curseur, puis il disparaît', async () => {
+  await test('seule la réponse du haut de page s\'écrit, le reste du texte est déjà en place', async () => {
     const { ctx, page } = await openPage(browser, URL);
     await page.evaluate(() => document.querySelector('#services').scrollIntoView());
-    await page.waitForFunction(() => document.querySelector('[data-i18n="svc.lead"] .tok'), null, { timeout: 4000 });
-    const mid = await page.evaluate(() => { const e = document.querySelector('[data-i18n="svc.lead"]'); return [!!e.querySelector('.caret'), e.textContent.length]; });
-    await page.waitForTimeout(2500);
-    const end = await page.evaluate(() => { const e = document.querySelector('[data-i18n="svc.lead"]'); return [!!e.querySelector('.caret'), e.textContent.trim()]; });
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(() => ({ streams: [...document.querySelectorAll('[data-stream]')].map(e => e.dataset.i18n), lead: document.querySelector('[data-i18n="svc.lead"]').textContent.trim() }));
     await ctx.close();
-    assert(mid[0], 'pas de curseur pendant l\'écriture');
-    assert(mid[1] < I18N.fr['svc.lead'].length, 'le texte était déjà complet (pas d\'effet)');
-    assert(!end[0], 'le curseur reste affiché');
-    assert(end[1] === I18N.fr['svc.lead'], 'texte final différent');
+    assert(r.streams.join() === 'hero.a', 'textes animés : ' + r.streams.join(', '));
+    assert(r.lead === I18N.fr['svc.lead'], 'texte des services : ' + r.lead);
   });
   await test('le haut de page commence à écrire tout de suite (< 1 s) et finit en moins de 3 s', async () => {
     const { ctx, page } = await openPage(browser, URL);

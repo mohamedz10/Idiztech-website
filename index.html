@@ -24,168 +24,166 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Idiz Tech", "url": "https://www.idiztech.be/", "logo": "https://www.idiztech.be/logos/idiz-tech.png", "image": "https://www.idiztech.be/og-image.png", "description": "Sites web, applications, support IT et intégration de l'IA sur mesure pour les entreprises à Bruxelles.", "email": "info@idiztech.be", "telephone": "+32484958344", "vatID": "BE0772379227", "foundingDate": "2021", "address": {"@type": "PostalAddress", "streetAddress": "Rue des Anciens Étangs 40", "postalCode": "1190", "addressLocality": "Forest", "addressRegion": "Bruxelles", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "knowsLanguage": ["fr", "nl", "en"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script>
   // apply saved theme before paint
   (function(){try{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <style>
-  /* Layout: single column editorial page, hairline grids, monochrome */
+  /* Idiz Tech: monochrome editorial page, hairline grids, 4px rhythm.
+     One moment: the hero conversation. One signature: the streaming answer with its caret, hero only. */
   :root{
-    --bg:#0a0a0a; --fg:#f4f4f2; --mute:#8a8a87; --line:#232323; --soft:#141414; --navbg:rgba(10,10,10,.78);
+    --bg:#0a0a0a; --fg:#f4f4f2; --mute:#8f8f8b; --line:#262626; --soft:#141414; --raised:#181817; --navbg:rgba(10,10,10,.8);
     --accent:#f4f4f2; --on-accent:#0a0a0a;
     color-scheme:dark;
     --serif:"Instrument Serif",Georgia,serif;
     --sans:"Inter",system-ui,-apple-system,sans-serif;
     --mono:"JetBrains Mono",ui-monospace,monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   :root[data-theme="light"]{
-    --bg:#f5f5f2; --fg:#0b0b0b; --mute:#6a6a66; --line:#dededa; --soft:#ebebe7; --navbg:rgba(245,245,242,.8);
+    --bg:#f5f5f2; --fg:#0b0b0b; --mute:#63635f; --line:#dcdcd7; --soft:#ebebe7; --raised:#fbfbf9; --navbg:rgba(245,245,242,.82);
     --accent:#1d3fcf; --on-accent:#ffffff; /* bleu roi */
     color-scheme:light;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--fg);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+  body{background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s,color .3s}
   ::selection{background:var(--fg);color:var(--bg)}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
   .wrap{max-width:1120px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-
-  /* grain */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .m{color:var(--mute)}
 
   /* nav */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
-  nav.scrolled,nav.open{background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-  nav .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s}
+  nav.scrolled,nav.open{background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+  nav .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
   .logo{display:block;flex:none}
-  .logo img{display:block;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px var(--line);transition:transform .3s}
-  .logo:hover img{transform:rotate(-8deg)}
-  nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mute)}
+  .logo img{display:block;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  nav ul{display:flex;gap:32px;list-style:none;font-size:14px;color:var(--mute)}
   nav ul a{transition:color .2s}
   nav ul a:hover{color:var(--fg)}
-  .tools{display:flex;align-items:center;gap:10px}
-  .langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-  .langs button{font:400 11px/1 var(--mono);letter-spacing:.08em;min-width:34px;min-height:30px;padding:0 9px;border-radius:999px;color:var(--mute);transition:background .2s,color .2s}
+  .tools{display:flex;align-items:center;gap:8px}
+  .langs{display:flex;border:1px solid var(--line);border-radius:20px;padding:3px}
+  .langs button{font:400 12px/1 var(--mono);min-width:36px;min-height:32px;padding:0 8px;border-radius:16px;color:var(--mute);transition:background-color .2s,color .2s}
+  .langs button:hover{color:var(--fg)}
   .langs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-  .icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
-  .icon-btn:hover{border-color:var(--fg)}
+  .icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
+  .icon-btn:hover{border-color:var(--mute)}
   .icon-btn svg{width:16px;height:16px}
   .theme-btn .sun{display:none}
   :root[data-theme="light"] .theme-btn .sun{display:block}
   :root[data-theme="light"] .theme-btn .moon{display:none}
   .menu-btn{display:none}
   .mnav{display:none}
-  .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:11px 20px;border-radius:999px;font-size:14px;font-weight:400;transition:background .25s,color .25s;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);color:var(--accent);height:44px;padding:0 20px;border-radius:22px;font-size:14px;font-weight:500;transition:background-color .2s,color .2s,transform .1s;white-space:nowrap}
   .btn:hover{background:var(--accent);color:var(--on-accent)}
+  .btn:active{transform:scale(.98)}
   .btn.solid{background:var(--accent);color:var(--on-accent)}
   .btn.solid:hover{background:transparent;color:var(--accent)}
 
-  /* hero */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:120px 60px;position:relative}
-  .eyebrow{font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
-  h1{font:400 clamp(48px,9vw,128px)/.95 var(--serif);letter-spacing:-.03em;margin:28px 0 0;text-wrap:balance}
-  h1 i{color:var(--mute)}
-  .prompt{margin-top:56px;max-width:720px;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:22px 24px}
-  .prompt .who{display:block;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-  .prompt .q{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
-  .prompt .q p{font:400 14px/1.5 var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:85%;text-align:left}
-  .prompt .a{display:flex;gap:14px;align-items:flex-start}
-  .prompt .a .av{width:30px;height:30px;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  /* hero: headline left, the conversation right */
+  .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center;padding-block:128px 112px;position:relative}
+  .eyebrow{font:400 14px/1.4 var(--sans);color:var(--mute);display:flex;align-items:center;gap:12px}
+  .eyebrow .num{font:400 13px/1 var(--mono);font-variant-numeric:tabular-nums}
+  h1{font:400 clamp(44px,5.4vw,76px)/1.02 var(--serif);letter-spacing:-.02em;margin:20px 0 0;text-wrap:balance}
+  .hero .actions{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+  .prompt{border:1px solid var(--line);border-radius:20px;background:var(--raised);padding:32px;box-shadow:0 24px 48px -32px rgba(0,0,0,.35)}
+  .prompt .who{display:block;font:500 12px/1 var(--sans);color:var(--mute);margin-bottom:8px}
+  .prompt .q{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .prompt .q p{font:400 14px/1.5 var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px 12px 4px 12px;padding:12px 16px;max-width:88%;text-align:left}
+  .prompt .a{display:flex;gap:16px;align-items:flex-start}
+  .prompt .a .av{width:32px;height:32px;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
   .prompt .a>div{min-width:0}
-  .prompt .a p{font-size:17px;color:var(--fg);min-width:0}
-  .scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:color .25s,border-color .25s}
-  .scroll-hint:hover{color:var(--fg);border-color:var(--fg)}
-  .scroll-hint svg{width:18px;height:18px;animation:bob 2s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+  .prompt .a p{font-size:19px;line-height:1.55;color:var(--fg);min-width:0}
+  .scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:color .2s,border-color .2s}
+  .scroll-hint:hover{color:var(--fg);border-color:var(--mute)}
+  .scroll-hint svg{width:16px;height:16px}
 
   /* sections */
-  section{padding-block:140px;border-top:1px solid var(--line)}
+  section{padding-block:136px;border-top:1px solid var(--line)}
   .head{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-bottom:80px;align-items:start}
-  .head>.eyebrow{padding-top:22px}
+  .head>.eyebrow{padding-top:20px}
   .head>div{min-width:0}
-  h2{font:400 clamp(40px,5.5vw,72px)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
-  h2 i{color:var(--mute)}
-  .lead{font-size:clamp(19px,2vw,24px);line-height:1.5;color:var(--fg);font-weight:300;max-width:42em}
+  h2{font:400 clamp(40px,5.2vw,68px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+  .lead{font-size:clamp(19px,2vw,22px);line-height:1.55;color:var(--fg);max-width:40em;margin-top:24px}
+  .lead.m{color:var(--mute)}
 
-  /* stream effect */
+  /* stream effect (hero answer only) */
   [data-stream]{min-height:1.5em}
-  .tok{opacity:0;filter:blur(3px);animation:tok .28s ease-out forwards}
-  @keyframes tok{to{opacity:1;filter:blur(0)}}
-  .caret{display:inline-block;width:.55em;height:1em;background:currentColor;vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  .tok{opacity:0;animation:tok .24s ease-out forwards}
+  @keyframes tok{to{opacity:1}}
+  .caret{display:inline-block;width:.5em;height:1em;background:currentColor;vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
   /* services */
   .services{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-  .svc{padding:44px 40px 48px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .35s;min-width:0}
-  .svc:hover{background:var(--soft)}
+  .svc{padding:40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
   .svc-ai{grid-column:1/-1}
-  .svc-ai h3{font-size:clamp(34px,4vw,48px)}
-  .svc-ai p{max-width:46em}
-  .svc .n{font:400 12px var(--mono);color:var(--mute);letter-spacing:.1em}
-  .svc h3{font:400 34px/1.1 var(--serif);margin:28px 0 14px}
+  .svc-ai h3{font-size:clamp(32px,4vw,44px)}
+  .svc-ai p{max-width:44em}
+  .svc .n{font:400 13px var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+  .svc h3{font:400 32px/1.1 var(--serif);margin:24px 0 12px}
   .svc p{color:var(--mute);font-size:16px}
-  .svc .arrow{position:absolute;top:40px;right:40px;font-size:20px;color:var(--mute);transition:transform .3s,color .3s}
-  .svc:hover .arrow{transform:translate(4px,-4px);color:var(--fg)}
 
-  /* clients marquee */
+  /* clients */
   .clients{padding-block:96px 0}
   .clients .eyebrow{margin-bottom:40px}
-  .logos-mq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .logos-mq .track{display:inline-flex;animation:mq 45s linear infinite}
+  .logos-mq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .logos-mq .track{display:inline-flex;animation:mq 60s linear infinite}
   .logos-mq:hover .track{animation-play-state:paused}
-  .logos-mq .grp{display:inline-flex;flex:none;align-items:center;gap:140px;padding-right:140px}
-  .logos-mq img{display:block;flex:none;max-width:none;height:50px;width:auto;opacity:.6;transition:opacity .3s,filter .4s}
+  .logos-mq .grp{display:inline-flex;flex:none;align-items:center;gap:128px;padding-right:128px}
+  .logos-mq img{display:block;flex:none;max-width:none;height:48px;width:auto;opacity:.6;transition:opacity .2s}
   .logos-mq img:hover{opacity:1}
   :root[data-theme="light"] .logos-mq img{filter:invert(1);opacity:.7}
-  .logos-mq .lg-commission-europeenne{height:84px}.logos-mq .lg-spf-finances{height:62px}.logos-mq .lg-bedigit{height:40px}.logos-mq .lg-inetum{height:28px}.logos-mq .lg-smals{height:56px}
+  /* optical sizes: each mark sized to read at the same weight */
+  .logos-mq .lg-commission-europeenne{height:84px}.logos-mq .lg-spf-finances{height:64px}.logos-mq .lg-bedigit{height:40px}.logos-mq .lg-inetum{height:28px}.logos-mq .lg-smals{height:56px}
   @keyframes mq{to{transform:translateX(-50%)}}
 
   /* method */
   .steps{display:grid;grid-template-columns:repeat(4,1fr)}
-  .step{border-left:1px solid var(--line);padding:0 28px 0 24px;min-width:0}
-  .step .n{font:400 64px/1 var(--serif);color:var(--mute)}
-  .step h3{font-weight:400;font-size:18px;margin:24px 0 10px}
+  .step{border-left:1px solid var(--line);padding:0 24px;min-width:0}
+  .step .n{font:400 56px/1 var(--serif);color:var(--mute);font-variant-numeric:tabular-nums}
+  .step h3{font-weight:500;font-size:17px;margin:24px 0 8px}
   .step p{color:var(--mute);font-size:15px}
 
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .stat{padding:48px 0;text-align:center}
   .stat+.stat{border-left:1px solid var(--line)}
-  .stat b{display:block;font:400 clamp(48px,6vw,84px)/1 var(--serif);font-variant-numeric:tabular-nums}
-  .stat span{font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .stat b{display:block;font:400 clamp(48px,6vw,80px)/1 var(--serif);font-variant-numeric:tabular-nums}
+  .stat span{display:block;margin-top:12px;font-size:14px;color:var(--mute)}
 
   /* contact */
-  .contact{text-align:center;padding-block:180px}
+  .contact{text-align:center;padding-block:176px}
   .contact .eyebrow{justify-content:center}
-  .contact h2{font-size:clamp(52px,10vw,150px);line-height:.92;margin-top:28px}
-  .contact .lead{max-width:620px;margin:36px auto 48px;color:var(--mute)}
-  .contact .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact h2{font-size:clamp(52px,9vw,128px);line-height:.96;margin-top:24px}
+  .contact .lead{max-width:620px;margin:32px auto 48px;color:var(--mute)}
+  .contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
   /* faq */
   .faq{border-top:1px solid var(--line)}
   .faq details{border-bottom:1px solid var(--line)}
   .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary h3{font:400 clamp(22px,2.4vw,30px)/1.2 var(--serif);letter-spacing:-.01em;min-width:0}
-  .faq .pm{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:50%;position:relative;transition:border-color .3s}
-  .faq summary:hover .pm{border-color:var(--fg)}
-  .faq .pm::before,.faq .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1px;background:var(--fg);transform:translate(-50%,-50%)}
-  .faq .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+  .faq summary h3{font:400 clamp(22px,2.4vw,28px)/1.25 var(--serif);min-width:0}
+  .faq .pm{width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;position:relative;transition:border-color .2s}
+  .faq summary:hover .pm{border-color:var(--mute)}
+  .faq .pm::before,.faq .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:var(--fg);transform:translate(-50%,-50%)}
+  .faq .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s var(--ease)}
   .faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
-  .faq details p{color:var(--mute);max-width:46em;padding:0 0 30px;font-size:17px}
+  .faq details p{color:var(--mute);max-width:44em;padding:0 0 28px;font-size:17px}
 
   footer{border-top:1px solid var(--line);padding-block:40px;font-size:13px;color:var(--mute)}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap}
   footer .legal{display:flex;gap:20px;flex-wrap:wrap}
   footer .legal a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .2s}
   footer .legal a:hover{color:var(--fg)}
 
-  /* reveal */
-  .rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  /* reveal: one short fade and rise */
+  .rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
   .rv.in{opacity:1;transform:none}
 
   /* responsive */
@@ -193,36 +191,37 @@
     nav ul{display:none}
     .menu-btn{display:grid}
     .bar .btn{display:none}
-    .mnav{display:block;overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
-    nav.open .mnav{max-height:420px}
+    .mnav{display:block;overflow:hidden;max-height:0;transition:max-height .4s var(--ease)}
+    nav.open .mnav{max-height:440px}
     .mnav ul{display:flex;flex-direction:column;gap:0;padding:8px 0 28px}
-    .mnav li a{display:block;font:400 34px/1.3 var(--serif);color:var(--fg);padding:6px 0}
-    .mnav li a.btn{display:inline-flex;margin-top:18px;font:400 14px/1 var(--sans);padding:13px 22px;color:var(--accent)}
+    .mnav li a{display:block;font:400 32px/1.3 var(--serif);color:var(--fg);padding:4px 0}
+    .mnav li a.btn{display:inline-flex;margin-top:16px;font:500 14px/1 var(--sans);padding:0 20px;color:var(--accent)}
     .mnav li a.btn:hover{color:var(--on-accent)}
     .menu-btn .x{display:none}
     nav.open .menu-btn .x{display:block}
     nav.open .menu-btn .burger{display:none}
+    .hero{grid-template-columns:1fr;gap:48px;align-content:center;padding-block:120px 104px}
   }
   @media (max-width:860px){
-    .head{grid-template-columns:1fr;gap:24px;margin-bottom:56px}
+    .head{grid-template-columns:1fr;gap:20px;margin-bottom:56px}
     .head>.eyebrow{padding-top:0}
     .services{grid-template-columns:1fr}
-    .svc{padding:36px 24px}
-    .svc .arrow{top:32px;right:24px}
+    .svc{padding:32px 24px}
     .steps{grid-template-columns:1fr 1fr;gap:48px 0}
     .stats{grid-template-columns:1fr}
     .stat+.stat{border-left:0;border-top:1px solid var(--line)}
     section{padding-block:96px}
     .clients{padding-block:72px 0}
     .contact{padding-block:120px}
-    .logos-mq .grp{gap:84px;padding-right:84px}
-    .logos-mq img{height:36px}.logos-mq .lg-commission-europeenne{height:60px}.logos-mq .lg-spf-finances{height:46px}.logos-mq .lg-bedigit{height:30px}.logos-mq .lg-inetum{height:20px}.logos-mq .lg-smals{height:42px}
+    .logos-mq .grp{gap:80px;padding-right:80px}
+    .logos-mq img{height:36px}.logos-mq .lg-commission-europeenne{height:60px}.logos-mq .lg-spf-finances{height:48px}.logos-mq .lg-bedigit{height:32px}.logos-mq .lg-inetum{height:20px}.logos-mq .lg-smals{height:44px}
   }
   @media (max-width:420px){
-    .logo img{width:46px;height:46px}
-    .langs button{min-width:32px;padding:0 6px}
-    .tools{gap:6px}
-    .prompt{padding:18px}
+    .logo img{width:44px;height:44px}
+    .langs button{min-width:32px;padding:0 4px}
+    .tools{gap:4px}
+    .prompt{padding:20px}
+    .prompt .a p{font-size:17px}
     .steps{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
@@ -275,13 +274,16 @@
 </nav>
 
 <header class="hero wrap" id="top">
-  <div class="eyebrow rv" data-i18n="hero.eyebrow">Agence digitale · Bruxelles</div>
-  <h1 class="rv" data-i18n-html="hero.title">Le digital,<br><i>pensé</i> avec précision.</h1>
+  <div>
+    <div class="eyebrow rv" data-i18n="hero.eyebrow">Agence digitale à Bruxelles</div>
+    <h1 class="rv" data-i18n-html="hero.title">Sites web, applications et IA <span class="m">pour les entreprises de Bruxelles</span></h1>
+    <div class="actions rv"><a href="#contact" class="btn solid" data-i18n="nav.cta">Démarrer un projet</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
+  </div>
   <div class="prompt rv">
     <div class="q"><span class="who" data-i18n="hero.you">Vous</span><p data-i18n="hero.q">Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise&nbsp;?</p></div>
     <div class="a"><img class="av" src="logos/idiz-tech.png" alt="" width="30" height="30">
       <div><span class="who">Idiz Tech</span>
-      <p data-stream data-delay="250" data-i18n="hero.a">Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure. Rapides, élégants et pensés pour faire grandir votre activité.</p></div>
+      <p data-stream data-delay="250" data-i18n="hero.a">Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.</p></div>
     </div>
   </div>
   <a class="scroll-hint" href="#services" aria-label="Défiler vers le bas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
@@ -290,23 +292,23 @@
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow rv" data-i18n="svc.eyebrow">01 · Services</div>
+      <div class="eyebrow rv"><span class="num">01</span><span data-i18n="svc.eyebrow">Services</span></div>
       <div>
-        <h2 class="rv" data-i18n-html="svc.title">Ce que nous <i>faisons</i>.</h2>
-        <p class="lead" data-stream data-i18n="svc.lead" style="margin-top:28px;color:var(--mute)">Une équipe compacte, des outils modernes et une obsession du détail. Du premier croquis à la mise en ligne, nous restons à vos côtés.</p>
+        <h2 class="rv" data-i18n-html="svc.title">Ce que nous faisons</h2>
+        <p class="lead m" data-i18n="svc.lead">Une équipe compacte qui vous accompagne du premier croquis à la mise en ligne</p>
       </div>
     </div>
     <div class="services">
-      <article class="svc rv"><span class="n">/01</span><span class="arrow">↗</span>
-        <h3 data-i18n="svc.1.t">Sites web</h3><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
-      <article class="svc rv"><span class="n">/02</span><span class="arrow">↗</span>
-        <h3 data-i18n="svc.2.t">Applications</h3><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
-      <article class="svc rv"><span class="n">/03</span><span class="arrow">↗</span>
-        <h3 data-i18n="svc.3.t">Support IT</h3><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
-      <article class="svc rv"><span class="n">/04</span><span class="arrow">↗</span>
-        <h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
-      <article class="svc svc-ai rv"><span class="n">/05</span><span class="arrow">↗</span>
-        <h3 data-i18n="svc.5.t">Intégration de l'IA</h3><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents. Nous intégrons l'IA dans vos outils et dans votre société, de manière sûre et concrète.</p></article>
+      <article class="svc rv"><span class="n">/01</span>
+        <h3 data-i18n="svc.1.t">Sites web</h3><p data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
+      <article class="svc rv"><span class="n">/02</span>
+        <h3 data-i18n="svc.2.t">Applications</h3><p data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
+      <article class="svc rv"><span class="n">/03</span>
+        <h3 data-i18n="svc.3.t">Support IT</h3><p data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
+      <article class="svc rv"><span class="n">/04</span>
+        <h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><p data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
+      <article class="svc svc-ai rv"><span class="n">/05</span>
+        <h3 data-i18n="svc.5.t">Intégration de l'IA</h3><p data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents. Nous intégrons l'IA dans vos outils et dans votre société, de manière sûre et concrète.</p></article>
     </div>
   </div>
 </section>
@@ -322,17 +324,17 @@
 <section id="methode">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow rv" data-i18n="m.eyebrow">02 · Méthode</div>
+      <div class="eyebrow rv"><span class="num">02</span><span data-i18n="m.eyebrow">Méthode</span></div>
       <div>
-        <h2 class="rv" data-i18n-html="m.title">Simple. <i>Clair.</i> Efficace.</h2>
-        <p class="lead" data-stream data-i18n="m.lead" style="margin-top:28px;color:var(--mute)">Un processus en quatre étapes, transparent du début à la fin.</p>
+        <h2 class="rv" data-i18n-html="m.title">Comment nous travaillons</h2>
+        <p class="lead m" data-i18n="m.lead">Un processus en quatre étapes, transparent du début à la fin</p>
       </div>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="n">01</div><h3 data-i18n="m.1.t">Écoute</h3><p data-stream data-i18n="m.1.d">Nous comprenons vos objectifs, vos contraintes et votre public.</p></div>
-      <div class="step rv"><div class="n">02</div><h3 data-i18n="m.2.t">Design</h3><p data-stream data-i18n="m.2.d">Maquettes épurées, validées ensemble avant la moindre ligne de code.</p></div>
-      <div class="step rv"><div class="n">03</div><h3 data-i18n="m.3.t">Développement</h3><p data-stream data-i18n="m.3.d">Un code propre, testé et pensé pour durer.</p></div>
-      <div class="step rv"><div class="n">04</div><h3 data-i18n="m.4.t">Lancement</h3><p data-stream data-i18n="m.4.d">Mise en ligne, formation et suivi après livraison.</p></div>
+      <div class="step rv"><div class="n">01</div><h3 data-i18n="m.1.t">Écoute</h3><p data-i18n="m.1.d">Nous comprenons vos objectifs, vos contraintes et votre public.</p></div>
+      <div class="step rv"><div class="n">02</div><h3 data-i18n="m.2.t">Design</h3><p data-i18n="m.2.d">Des maquettes validées ensemble avant la moindre ligne de code.</p></div>
+      <div class="step rv"><div class="n">03</div><h3 data-i18n="m.3.t">Développement</h3><p data-i18n="m.3.d">Un code propre, testé et pensé pour durer.</p></div>
+      <div class="step rv"><div class="n">04</div><h3 data-i18n="m.4.t">Lancement</h3><p data-i18n="m.4.d">Mise en ligne, formation et suivi après livraison.</p></div>
     </div>
   </div>
 </section>
@@ -340,10 +342,10 @@
 <section id="apropos">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow rv" data-i18n="a.eyebrow">03 · À propos</div>
+      <div class="eyebrow rv"><span class="num">03</span><span data-i18n="a.eyebrow">À propos</span></div>
       <div>
-        <h2 class="rv" data-i18n-html="a.title">Une agence <i>indépendante</i>, basée à Bruxelles.</h2>
-        <p class="lead" data-stream data-i18n="a.lead" style="margin-top:28px">Depuis 2021, Idiz Tech accompagne des indépendants, des PME, de grandes entreprises et des institutions publiques dans leurs projets digitaux. Pas de jargon, pas de surprise : un interlocuteur unique et des résultats concrets.</p>
+        <h2 class="rv" data-i18n-html="a.title">Une agence indépendante, basée à Bruxelles</h2>
+        <p class="lead" data-i18n="a.lead">Depuis 2021, Idiz Tech accompagne des indépendants, des PME, de grandes entreprises et des institutions publiques dans leurs projets digitaux. Pas de jargon, pas de surprise : un interlocuteur unique et des résultats concrets.</p>
       </div>
     </div>
     <div class="stats">
@@ -357,8 +359,8 @@
 <section id="faq">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow rv" data-i18n="faq.eyebrow">04 · FAQ</div>
-      <div><h2 class="rv" data-i18n-html="faq.title">Questions <i>fréquentes</i>.</h2></div>
+      <div class="eyebrow rv"><span class="num">04</span><span data-i18n="faq.eyebrow">FAQ</span></div>
+      <div><h2 class="rv" data-i18n-html="faq.title">Questions fréquentes</h2></div>
     </div>
     <div class="faq">
       <details class="rv"><summary><h3 data-i18n="faq.1.q">Combien coûte un projet ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-i18n="faq.1.a">Chaque projet est différent. Après un premier échange, nous vous envoyons un devis clair et détaillé, sans frais cachés.</p></details>
@@ -372,9 +374,9 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="eyebrow rv" data-i18n="c.eyebrow">05 · Contact</div>
-    <h2 class="rv" data-i18n-html="c.title">Parlons de<br><i>votre projet.</i></h2>
-    <p class="lead" data-stream data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
+    <div class="eyebrow rv"><span class="num">05</span><span data-i18n="c.eyebrow">Contact</span></div>
+    <h2 class="rv" data-i18n-html="c.title">Parlons de<br><span class="m">votre projet</span></h2>
+    <p class="lead" data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
     <div class="ctas rv">
       <a class="btn solid" id="mail-link" href="mailto:info@idiztech.be">info@idiztech.be →</a>
       <a class="btn" id="tel-link" href="tel:+32484958344" aria-label="Appeler le +32 484 95 83 44"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+32 484 95 83 44</a>
@@ -394,29 +396,30 @@
 (() => {
   const I18N = {
     fr: {
+      "hero.more":"Nos services",
       "meta.title":"Idiz Tech · Solutions digitales à Bruxelles",
       "meta.desc":"Idiz Tech conçoit des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure pour les entreprises à Bruxelles.",
       "nav.clients":"Clients","nav.services":"Services","nav.method":"Méthode","nav.about":"À propos","nav.cta":"Démarrer un projet",
-      "hero.eyebrow":"Agence digitale · Bruxelles",
-      "hero.title":"Le digital,<br><i>pensé</i> avec précision.",
+      "hero.eyebrow":"Agence digitale à Bruxelles",
+      "hero.title":"Sites web, applications et IA <span class=\"m\">pour les entreprises de Bruxelles</span>",
       "hero.q":"Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?",
-      "hero.a":"Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure. Rapides, élégants et pensés pour faire grandir votre activité.",
-      "svc.eyebrow":"01 · Services","svc.title":"Ce que nous <i>faisons</i>.",
-      "svc.lead":"Une équipe compacte, des outils modernes et une obsession du détail. Du premier croquis à la mise en ligne, nous restons à vos côtés.",
+      "hero.a":"Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.",
+      "svc.eyebrow":"Services","svc.title":"Ce que nous faisons",
+      "svc.lead":"Une équipe compacte qui vous accompagne du premier croquis à la mise en ligne",
       "svc.1.t":"Sites web","svc.1.d":"Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.",
       "svc.2.t":"Applications","svc.2.d":"Applications web et mobiles, back-offices et API connectés à vos outils métier.",
       "svc.3.t":"Support IT","svc.3.d":"Installation, maintenance et dépannage de votre parc informatique et de votre réseau.",
       "svc.4.t":"Conseil & automatisation","hero.you":"Vous","svc.5.t":"Intégration de l'IA","svc.5.d":"Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents. Nous intégrons l'IA dans vos outils et dans votre société, de manière sûre et concrète.","svc.4.d":"Audit, choix des outils et automatisation de vos processus.",
       "clients":"Ils nous font confiance",
-      "m.eyebrow":"02 · Méthode","m.title":"Simple. <i>Clair.</i> Efficace.","m.lead":"Un processus en quatre étapes, transparent du début à la fin.",
+      "m.eyebrow":"Méthode","m.title":"Comment nous travaillons","m.lead":"Un processus en quatre étapes, transparent du début à la fin",
       "m.1.t":"Écoute","m.1.d":"Nous comprenons vos objectifs, vos contraintes et votre public.",
-      "m.2.t":"Design","m.2.d":"Maquettes épurées, validées ensemble avant la moindre ligne de code.",
+      "m.2.t":"Design","m.2.d":"Des maquettes validées ensemble avant la moindre ligne de code.",
       "m.3.t":"Développement","m.3.d":"Un code propre, testé et pensé pour durer.",
       "m.4.t":"Lancement","m.4.d":"Mise en ligne, formation et suivi après livraison.",
-      "a.eyebrow":"03 · À propos","a.title":"Une agence <i>indépendante</i>, basée à Bruxelles.",
+      "a.eyebrow":"À propos","a.title":"Une agence indépendante, basée à Bruxelles",
       "a.lead":"Depuis 2021, Idiz Tech accompagne des indépendants, des PME, de grandes entreprises et des institutions publiques dans leurs projets digitaux. Pas de jargon, pas de surprise : un interlocuteur unique et des résultats concrets.",
       "a.s1":"Fondée en","a.s2":"Sur mesure","a.s3":"Délai de réponse",
-      "nav.faq":"FAQ","faq.eyebrow":"04 · FAQ","faq.title":"Questions <i>fréquentes</i>.","faq.1.q":"Combien coûte un projet ?","faq.1.a":"Chaque projet est différent. Après un premier échange, nous vous envoyons un devis clair et détaillé, sans frais cachés.","faq.2.q":"Combien de temps faut-il pour créer un site ?","faq.2.a":"Cela dépend de l'ampleur du projet : un site vitrine va beaucoup plus vite qu'une application sur mesure. Nous fixons ensemble un planning réaliste dès le départ, avec des étapes de validation.","faq.3.q":"Que se passe-t-il après la mise en ligne ?","faq.3.a":"Nous restons disponibles pour la maintenance, les mises à jour, les sauvegardes, les évolutions et le support technique. Vous gardez un interlocuteur unique qui connaît votre projet.","faq.4.q":"Comment intégrez-vous l'IA dans une entreprise ?","faq.4.a":"Nous partons de vos besoins concrets : répondre plus vite à vos clients, automatiser des tâches répétitives, retrouver l'information dans vos documents. Nous choisissons des outils fiables et veillons à la confidentialité de vos données.","faq.5.q":"Travaillez-vous en néerlandais et en anglais ?","faq.5.a":"Oui. Basés à Bruxelles, nous travaillons en français, en néerlandais et en anglais, avec des indépendants, des PME, de grandes entreprises et des institutions publiques.","c.eyebrow":"05 · Contact","f.legal":"Mentions légales","f.privacy":"Confidentialité","c.title":"Parlons de<br><i>votre projet.</i>",
+      "nav.faq":"FAQ","faq.eyebrow":"FAQ","faq.title":"Questions fréquentes","faq.1.q":"Combien coûte un projet ?","faq.1.a":"Chaque projet est différent. Après un premier échange, nous vous envoyons un devis clair et détaillé, sans frais cachés.","faq.2.q":"Combien de temps faut-il pour créer un site ?","faq.2.a":"Cela dépend de l'ampleur du projet : un site vitrine va beaucoup plus vite qu'une application sur mesure. Nous fixons ensemble un planning réaliste dès le départ, avec des étapes de validation.","faq.3.q":"Que se passe-t-il après la mise en ligne ?","faq.3.a":"Nous restons disponibles pour la maintenance, les mises à jour, les sauvegardes, les évolutions et le support technique. Vous gardez un interlocuteur unique qui connaît votre projet.","faq.4.q":"Comment intégrez-vous l'IA dans une entreprise ?","faq.4.a":"Nous partons de vos besoins concrets : répondre plus vite à vos clients, automatiser des tâches répétitives, retrouver l'information dans vos documents. Nous choisissons des outils fiables et veillons à la confidentialité de vos données.","faq.5.q":"Travaillez-vous en néerlandais et en anglais ?","faq.5.a":"Oui. Basés à Bruxelles, nous travaillons en français, en néerlandais et en anglais, avec des indépendants, des PME, de grandes entreprises et des institutions publiques.","c.eyebrow":"Contact","f.legal":"Mentions légales","f.privacy":"Confidentialité","c.title":"Parlons de<br><span class=\"m\">votre projet</span>",
       "c.lead":"Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.",
       "f.vat":"TVA",
       "mail.subject":"Prise de contact via idiztech.be",
@@ -424,29 +427,30 @@
       "tel.label":"Appeler le +32 484 95 83 44"
     },
     nl: {
+      "hero.more":"Onze diensten",
       "meta.title":"Idiz Tech · Digitale oplossingen in Brussel",
       "meta.desc":"Idiz Tech ontwerpt websites, applicaties, IT- en AI-oplossingen op maat voor bedrijven in Brussel.",
       "nav.clients":"Klanten","nav.services":"Diensten","nav.method":"Methode","nav.about":"Over ons","nav.cta":"Start een project",
-      "hero.eyebrow":"Digitaal bureau · Brussel",
-      "hero.title":"Digitaal,<br><i>doordacht</i> tot in detail.",
+      "hero.eyebrow":"Digitaal bureau in Brussel",
+      "hero.title":"Websites, applicaties en AI <span class=\"m\">voor Brusselse bedrijven</span>",
       "hero.q":"Wat kan Idiz Tech voor mijn bedrijf doen?",
-      "hero.a":"Wij ontwerpen websites, applicaties, IT- en AI-oplossingen op maat. Snel, elegant en gebouwd om uw activiteit te laten groeien.",
-      "svc.eyebrow":"01 · Diensten","svc.title":"Wat wij <i>doen</i>.",
-      "svc.lead":"Een compact team, moderne tools en oog voor elk detail. Van de eerste schets tot de lancering staan we aan uw zijde.",
+      "hero.a":"Wij ontwerpen websites, applicaties, IT- en AI-oplossingen op maat, en blijven uw aanspreekpunt na de lancering.",
+      "svc.eyebrow":"Diensten","svc.title":"Wat wij doen",
+      "svc.lead":"Een compact team dat u begeleidt van de eerste schets tot de lancering",
       "svc.1.t":"Websites","svc.1.d":"Bedrijfswebsites en webshops op maat: snel, mobielvriendelijk en geoptimaliseerd voor zoekmachines.",
       "svc.2.t":"Applicaties","svc.2.d":"Web- en mobiele applicaties, back-offices en API's gekoppeld aan uw bedrijfstools.",
       "svc.3.t":"IT-support","svc.3.d":"Installatie, onderhoud en herstelling van uw computers en uw netwerk.",
       "svc.4.t":"Advies & automatisering","hero.you":"U","svc.5.t":"AI-integratie","svc.5.d":"Assistenten en chatbots, automatisering van repetitieve taken, zoeken in uw documenten. Wij integreren AI in uw tools en in uw bedrijf, veilig en concreet.","svc.4.d":"Audit, keuze van tools en automatisering van uw processen.",
       "clients":"Zij vertrouwen ons",
-      "m.eyebrow":"02 · Methode","m.title":"Eenvoudig. <i>Helder.</i> Efficiënt.","m.lead":"Een proces in vier stappen, transparant van begin tot eind.",
+      "m.eyebrow":"Methode","m.title":"Hoe wij werken","m.lead":"Een proces in vier stappen, transparant van begin tot eind",
       "m.1.t":"Luisteren","m.1.d":"We begrijpen uw doelen, uw beperkingen en uw publiek.",
-      "m.2.t":"Design","m.2.d":"Strakke ontwerpen, samen goedgekeurd vóór de eerste regel code.",
+      "m.2.t":"Design","m.2.d":"Ontwerpen die we samen goedkeuren vóór de eerste regel code.",
       "m.3.t":"Ontwikkeling","m.3.d":"Nette, geteste code, gebouwd om lang mee te gaan.",
       "m.4.t":"Lancering","m.4.d":"Livegang, opleiding en opvolging na oplevering.",
-      "a.eyebrow":"03 · Over ons","a.title":"Een <i>onafhankelijk</i> bureau, gevestigd in Brussel.",
+      "a.eyebrow":"Over ons","a.title":"Een onafhankelijk bureau, gevestigd in Brussel",
       "a.lead":"Sinds 2021 begeleidt Idiz Tech zelfstandigen, kmo's, grote bedrijven en overheidsinstellingen bij hun digitale projecten. Geen jargon, geen verrassingen: één aanspreekpunt en concrete resultaten.",
       "a.s1":"Opgericht in","a.s2":"Op maat","a.s3":"Reactietijd",
-      "nav.faq":"FAQ","faq.eyebrow":"04 · FAQ","faq.title":"Veelgestelde <i>vragen</i>.","faq.1.q":"Hoeveel kost een project?","faq.1.a":"Elk project is anders. Na een eerste gesprek sturen we u een duidelijke en gedetailleerde offerte, zonder verborgen kosten.","faq.2.q":"Hoe lang duurt het om een website te bouwen?","faq.2.a":"Dat hangt af van de omvang van het project: een bedrijfswebsite gaat veel sneller dan een applicatie op maat. We leggen samen vanaf het begin een realistische planning vast, met duidelijke validatiemomenten.","faq.3.q":"Wat gebeurt er na de lancering?","faq.3.a":"We blijven beschikbaar voor onderhoud, updates, back-ups, uitbreidingen en technische ondersteuning. U houdt één aanspreekpunt dat uw project kent.","faq.4.q":"Hoe integreren jullie AI in een bedrijf?","faq.4.a":"We vertrekken van uw concrete noden: sneller antwoorden aan uw klanten, repetitieve taken automatiseren, informatie terugvinden in uw documenten. We kiezen betrouwbare tools en waken over de vertrouwelijkheid van uw gegevens.","faq.5.q":"Werken jullie in het Nederlands en het Engels?","faq.5.a":"Ja. Vanuit Brussel werken we in het Frans, het Nederlands en het Engels, met zelfstandigen, kmo's, grote bedrijven en overheidsinstellingen.","c.eyebrow":"05 · Contact","f.legal":"Juridische informatie","f.privacy":"Privacybeleid","c.title":"Laten we praten over<br><i>uw project.</i>",
+      "nav.faq":"FAQ","faq.eyebrow":"FAQ","faq.title":"Veelgestelde vragen","faq.1.q":"Hoeveel kost een project?","faq.1.a":"Elk project is anders. Na een eerste gesprek sturen we u een duidelijke en gedetailleerde offerte, zonder verborgen kosten.","faq.2.q":"Hoe lang duurt het om een website te bouwen?","faq.2.a":"Dat hangt af van de omvang van het project: een bedrijfswebsite gaat veel sneller dan een applicatie op maat. We leggen samen vanaf het begin een realistische planning vast, met duidelijke validatiemomenten.","faq.3.q":"Wat gebeurt er na de lancering?","faq.3.a":"We blijven beschikbaar voor onderhoud, updates, back-ups, uitbreidingen en technische ondersteuning. U houdt één aanspreekpunt dat uw project kent.","faq.4.q":"Hoe integreren jullie AI in een bedrijf?","faq.4.a":"We vertrekken van uw concrete noden: sneller antwoorden aan uw klanten, repetitieve taken automatiseren, informatie terugvinden in uw documenten. We kiezen betrouwbare tools en waken over de vertrouwelijkheid van uw gegevens.","faq.5.q":"Werken jullie in het Nederlands en het Engels?","faq.5.a":"Ja. Vanuit Brussel werken we in het Frans, het Nederlands en het Engels, met zelfstandigen, kmo's, grote bedrijven en overheidsinstellingen.","c.eyebrow":"Contact","f.legal":"Juridische informatie","f.privacy":"Privacybeleid","c.title":"Laten we praten over<br><span class=\"m\">uw project</span>",
       "c.lead":"Een website, een applicatie, een IT-probleem? Schrijf ons, we antwoorden binnen 24 uur.",
       "f.vat":"BTW",
       "mail.subject":"Contactaanvraag via idiztech.be",
@@ -454,29 +458,30 @@
       "tel.label":"Bel +32 484 95 83 44"
     },
     en: {
+      "hero.more":"Our services",
       "meta.title":"Idiz Tech · Digital solutions in Brussels",
       "meta.desc":"Idiz Tech designs websites, applications and custom IT and AI solutions for businesses in Brussels.",
       "nav.clients":"Clients","nav.services":"Services","nav.method":"Method","nav.about":"About","nav.cta":"Start a project",
-      "hero.eyebrow":"Digital agency · Brussels",
-      "hero.title":"Digital,<br><i>crafted</i> with precision.",
+      "hero.eyebrow":"Digital agency in Brussels",
+      "hero.title":"Websites, apps and AI <span class=\"m\">for Brussels businesses</span>",
       "hero.q":"What can Idiz Tech do for my business?",
-      "hero.a":"We design websites, applications and custom IT and AI solutions. Fast, elegant, and built to help your business grow.",
-      "svc.eyebrow":"01 · Services","svc.title":"What we <i>do</i>.",
-      "svc.lead":"A compact team, modern tools and an obsession with detail. From the first sketch to launch, we stay by your side.",
+      "hero.a":"We design websites, applications and custom IT and AI solutions, and stay your point of contact after launch.",
+      "svc.eyebrow":"Services","svc.title":"What we do",
+      "svc.lead":"A compact team that stays with you from the first sketch to launch",
       "svc.1.t":"Websites","svc.1.d":"Custom showcase and e-commerce sites: fast, responsive and optimised for search engines.",
       "svc.2.t":"Applications","svc.2.d":"Web and mobile apps, back-offices and APIs connected to your business tools.",
       "svc.3.t":"IT support","svc.3.d":"Installation, maintenance and repair of your computers and network.",
       "svc.4.t":"Consulting & automation","hero.you":"You","svc.5.t":"AI integration","svc.5.d":"Assistants and chatbots, automation of repetitive tasks, search across your documents. We bring AI into your tools and your company, safely and practically.","svc.4.d":"Audits, tool selection and automation of your processes.",
       "clients":"They trust us",
-      "m.eyebrow":"02 · Method","m.title":"Simple. <i>Clear.</i> Effective.","m.lead":"A four-step process, transparent from start to finish.",
+      "m.eyebrow":"Method","m.title":"How we work","m.lead":"A four-step process, transparent from start to finish",
       "m.1.t":"Listen","m.1.d":"We understand your goals, your constraints and your audience.",
-      "m.2.t":"Design","m.2.d":"Minimal mock-ups, approved together before a single line of code is written.",
+      "m.2.t":"Design","m.2.d":"Mock-ups we approve together before a single line of code is written.",
       "m.3.t":"Development","m.3.d":"Clean, tested code built to last.",
       "m.4.t":"Launch","m.4.d":"Go-live, training and follow-up after delivery.",
-      "a.eyebrow":"03 · About","a.title":"An <i>independent</i> agency based in Brussels.",
+      "a.eyebrow":"About","a.title":"An independent agency based in Brussels",
       "a.lead":"Since 2021, Idiz Tech has supported freelancers, SMEs, large companies and public institutions with their digital projects. No jargon, no surprises: one point of contact and concrete results.",
       "a.s1":"Founded in","a.s2":"Tailor-made","a.s3":"Response time",
-      "nav.faq":"FAQ","faq.eyebrow":"04 · FAQ","faq.title":"Frequently asked <i>questions</i>.","faq.1.q":"How much does a project cost?","faq.1.a":"Every project is different. After a first conversation, we send you a clear, detailed quote with no hidden costs.","faq.2.q":"How long does it take to build a website?","faq.2.a":"It depends on the scope: a showcase site is much quicker than a custom application. We agree on a realistic schedule from the start, with clear review milestones.","faq.3.q":"What happens after launch?","faq.3.a":"We stay available for maintenance, updates, backups, new features and technical support. You keep one point of contact who knows your project.","faq.4.q":"How do you bring AI into a company?","faq.4.a":"We start from your real needs: answering customers faster, automating repetitive tasks, finding information in your documents. We pick reliable tools and keep your data confidential.","faq.5.q":"Do you work in Dutch and English?","faq.5.a":"Yes. Based in Brussels, we work in French, Dutch and English, with freelancers, SMEs, large companies and public institutions.","c.eyebrow":"05 · Contact","f.legal":"Legal notice","f.privacy":"Privacy policy","c.title":"Let's talk about<br><i>your project.</i>",
+      "nav.faq":"FAQ","faq.eyebrow":"FAQ","faq.title":"Frequently asked questions","faq.1.q":"How much does a project cost?","faq.1.a":"Every project is different. After a first conversation, we send you a clear, detailed quote with no hidden costs.","faq.2.q":"How long does it take to build a website?","faq.2.a":"It depends on the scope: a showcase site is much quicker than a custom application. We agree on a realistic schedule from the start, with clear review milestones.","faq.3.q":"What happens after launch?","faq.3.a":"We stay available for maintenance, updates, backups, new features and technical support. You keep one point of contact who knows your project.","faq.4.q":"How do you bring AI into a company?","faq.4.a":"We start from your real needs: answering customers faster, automating repetitive tasks, finding information in your documents. We pick reliable tools and keep your data confidential.","faq.5.q":"Do you work in Dutch and English?","faq.5.a":"Yes. Based in Brussels, we work in French, Dutch and English, with freelancers, SMEs, large companies and public institutions.","c.eyebrow":"Contact","f.legal":"Legal notice","f.privacy":"Privacy policy","c.title":"Let's talk about<br><span class=\"m\">your project</span>",
       "c.lead":"A website, an app, an IT issue? Write to us, we reply within 24 hours.",
       "f.vat":"VAT",
       "mail.subject":"Contact request via idiztech.be",
@@ -538,7 +543,7 @@
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
     const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
-    const start = end > 1000 ? end - 30 : 0, t0 = performance.now(), dur = 1600;
+    const start = end > 1000 ? end : 0, t0 = performance.now(), dur = 1600;
     const tick = t => { const p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(start + (end - start) * k) + suf; if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
