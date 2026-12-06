@@ -100,7 +100,7 @@ CSS = """
   .eyebrow time{font:400 13px/1 var(--mono);font-variant-numeric:tabular-nums}
   h1{font:400 clamp(40px,6.4vw,64px)/1.04 var(--serif);letter-spacing:-.02em;margin:16px 0 48px;text-wrap:balance}
   h2{font:400 26px/1.2 var(--serif);margin:40px 0 12px}
-  p,li{color:var(--mute);max-width:42em}
+  p,li{color:var(--mute);max-width:42em;overflow-wrap:break-word}
   p+p{margin-top:12px}
   ul{padding-left:20px;display:grid;gap:8px;margin-top:8px}
   strong{color:var(--fg);font-weight:500}
