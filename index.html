@@ -50,7 +50,6 @@
     color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .3s,color .3s}
   ::selection{background:var(--accent);color:var(--on-accent)}
   a{color:inherit;text-decoration:none}
@@ -130,15 +129,15 @@
   .svc p{color:var(--mute);font-size:17px;max-width:34em}
 
   /* clients */
-  .clients{padding-block:96px 0}
-  .clients .eyebrow{margin-bottom:40px}
-  .logos-mq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .clients{padding-block:96px;text-align:center}
+  .clients h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:56px}
+  .logos-mq{overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .logos-mq .track{display:inline-flex;animation:mq 60s linear infinite}
   .logos-mq:hover .track{animation-play-state:paused}
   .logos-mq .grp{display:inline-flex;flex:none;align-items:center;gap:128px;padding-right:128px}
-  .logos-mq img{display:block;flex:none;max-width:none;height:48px;width:auto;opacity:.6;transition:opacity .15s}
+  .logos-mq img{display:block;flex:none;max-width:none;height:48px;width:auto;opacity:.75;transition:opacity .15s}
   .logos-mq img:hover{opacity:1}
-  :root:not([data-theme="dark"]) .logos-mq img{filter:invert(1);opacity:.65;mix-blend-mode:multiply}
+  :root:not([data-theme="dark"]) .logos-mq img{filter:invert(1) grayscale(1) contrast(1.2);opacity:.8;mix-blend-mode:multiply}
   /* optical sizes: each mark sized to read at the same weight */
   .logos-mq .lg-commission-europeenne{height:84px}.logos-mq .lg-spf-finances{height:64px}.logos-mq .lg-bedigit{height:40px}.logos-mq .lg-inetum{height:28px}.logos-mq .lg-smals{height:56px}
   @keyframes mq{to{transform:translateX(-50%)}}
@@ -213,7 +212,8 @@
     .stats{grid-template-columns:1fr}
     .stat+.stat{border-left:0;border-top:1px solid var(--line)}
     section{padding-block:72px}
-    .clients{padding-block:72px 0}
+    .clients{padding-block:72px}
+    .clients h2{margin-bottom:40px}
     .contact{padding-block:96px}
     .logos-mq .grp{gap:80px;padding-right:80px}
     .logos-mq img{height:36px}.logos-mq .lg-commission-europeenne{height:60px}.logos-mq .lg-spf-finances{height:48px}.logos-mq .lg-bedigit{height:32px}.logos-mq .lg-inetum{height:20px}.logos-mq .lg-smals{height:44px}
@@ -317,7 +317,7 @@
 </section>
 
 <section class="clients" id="clients" aria-labelledby="clients-t">
-  <div class="wrap"><div class="eyebrow rv" id="clients-t" data-i18n="clients">Ils nous font confiance</div></div>
+  <div class="wrap"><h2 class="rv" id="clients-t" data-i18n="clients">Ils nous font confiance</h2></div>
   <div class="logos-mq"><div class="track">
     <div class="grp"><img class="lg-spf-finances" src="logos/spf-finances.png" alt="SPF Finances"><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt="Genesis Consult"><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt="Cronos Europa"><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt="Commission européenne"><img class="lg-bedigit" src="logos/bedigit.png" alt="Bedigit"><img class="lg-b2r" src="logos/b2r.png" alt="Business to Responsibility"><img class="lg-inetum" src="logos/inetum.png" alt="Inetum"><img class="lg-smals" src="logos/smals.png" alt="Smals"></div>
     <div class="grp" aria-hidden="true"><img class="lg-spf-finances" src="logos/spf-finances.png" alt=""><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt=""><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt=""><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt=""><img class="lg-bedigit" src="logos/bedigit.png" alt=""><img class="lg-b2r" src="logos/b2r.png" alt=""><img class="lg-inetum" src="logos/inetum.png" alt=""><img class="lg-smals" src="logos/smals.png" alt=""></div>
@@ -527,6 +527,18 @@
     const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', t); store.set('idiz-theme', t);
   });
+
+  /* ---------- reload starts at the top ---------- */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  scrollTo(0, 0);
+  // in-page links scroll smoothly without writing #section into the address bar
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'), t = id.length > 1 && document.querySelector(id);
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  }));
 
   /* ---------- nav ---------- */
   const nav = document.getElementById('nav'), mbtn = document.getElementById('menu-btn');
