@@ -77,38 +77,41 @@ PRIVACY = {
 }
 
 CSS = """
-  :root{--bg:#0a0a0a;--fg:#f4f4f2;--mute:#8a8a87;--line:#232323;--soft:#141414;--accent:#f4f4f2;--on-accent:#0a0a0a;color-scheme:dark;
+  :root{--bg:#0a0a0a;--fg:#f4f4f2;--mute:#8f8f8b;--line:#262626;--soft:#141414;--accent:#f4f4f2;--on-accent:#0a0a0a;color-scheme:dark;
     --serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-  :root[data-theme="light"]{--bg:#f5f5f2;--fg:#0b0b0b;--mute:#6a6a66;--line:#dededa;--soft:#ebebe7;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
+  :root[data-theme="light"]{--bg:#f5f5f2;--fg:#0b0b0b;--mute:#63635f;--line:#dcdcd7;--soft:#ebebe7;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--fg);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--fg);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
   .wrap{max-width:820px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
   header{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
-  .logo img{display:block;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-  .tools{display:flex;align-items:center;gap:10px}
-  .back{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+  .logo img{display:block;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  .tools{display:flex;align-items:center;gap:12px}
+  .back{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap;transition:color .2s}
   .back:hover{color:var(--fg)}
-  .langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-  .langs button{font:400 11px/1 var(--mono);letter-spacing:.08em;min-width:34px;min-height:30px;padding:0 9px;border-radius:999px;color:var(--mute);background:none;border:0;cursor:pointer}
+  .langs{display:flex;border:1px solid var(--line);border-radius:20px;padding:3px}
+  .langs button{font:400 12px/1 var(--mono);min-width:36px;min-height:32px;padding:0 8px;border-radius:16px;color:var(--mute);background:none;border:0;cursor:pointer;transition:background-color .2s,color .2s}
+  .langs button:hover{color:var(--fg)}
   .langs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
   main{padding-block:72px 96px}
-  .eyebrow{font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  h1{font:400 clamp(40px,7vw,72px)/1 var(--serif);letter-spacing:-.02em;margin:20px 0 48px;text-wrap:balance}
-  h2{font:400 26px/1.2 var(--serif);margin:44px 0 12px}
+  .eyebrow{font:400 14px/1.4 var(--sans);color:var(--mute)}
+  .eyebrow time{font:400 13px/1 var(--mono);font-variant-numeric:tabular-nums}
+  h1{font:400 clamp(40px,6.4vw,64px)/1.04 var(--serif);letter-spacing:-.02em;margin:16px 0 48px;text-wrap:balance}
+  h2{font:400 26px/1.2 var(--serif);margin:40px 0 12px}
   p,li{color:var(--mute);max-width:42em}
   p+p{margin-top:12px}
-  ul{padding-left:1.2em;display:grid;gap:6px;margin-top:8px}
-  strong{color:var(--fg);font-weight:400}
-  main a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+  ul{padding-left:20px;display:grid;gap:8px;margin-top:8px}
+  strong{color:var(--fg);font-weight:500}
+  main a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .2s}
   main a:hover{color:var(--fg)}
   article[hidden]{display:none}
   footer{border-top:1px solid var(--line);padding-block:32px;font-size:13px;color:var(--mute)}
   footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
   footer a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-  @media (max-width:520px){.back span{display:none}.langs button{min-width:32px;padding:0 6px}.tools{gap:6px}}
+  footer a:hover{color:var(--fg)}
+  @media (max-width:520px){.back span{display:none}.langs button{min-width:32px;padding:0 4px}.tools{gap:8px}}
 """
 
 def page(fname, content, title_key):
@@ -117,7 +120,7 @@ def page(fname, content, title_key):
         title, secs = content[l]
         body = "".join(f"<h2>{html.escape(h)}</h2>{b}" for h, b in secs)
         arts.append(f'''<article lang="{l}" data-l="{l}" data-title="{html.escape(title)} · Idiz Tech"{' hidden' if l != 'fr' else ''}>
-      <div class="eyebrow">{UI[l]['upd']} · {UPDATED[l]}</div>
+      <div class="eyebrow">{UI[l]['upd']} <time>{UPDATED[l]}</time></div>
       <h1>{html.escape(title)}</h1>
       {body}
     </article>''')
@@ -133,7 +136,7 @@ def page(fname, content, title_key):
 <link rel="icon" type="image/png" href="logos/idiz-tech.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script>(function(){{try{{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
 <style>{CSS}</style>
 </head>
