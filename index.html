@@ -31,8 +31,8 @@
 </script>
 <style>
   /* Idiz Tech: paper and ink. A Brussels desk by the window.
-     Moment: the roofline drawn in ink with the conversation resting on it. Accent: royal blue, used rarely.
-     Signature: the streaming answer with its caret, hero only. */
+     Moment: the conversation card next to the headline. Accent: royal blue, used rarely.
+     Signature: text written like a chat answer, with a caret. */
   :root{
     --bg:#f6f3ec; --fg:#1f1b16; --mute:#665e53; --line:#e2dccf; --soft:#efeae0; --raised:#fdfbf7; --navbg:rgba(246,243,236,.86);
     --ink:#1f1b16; --far:#c9c1b3; --lit:#1d3fcf;
@@ -89,21 +89,14 @@
   .bar .btn{height:40px;padding:0 16px;font-size:14px}
 
   /* hero: the headline in open sky, the roofline below, the conversation resting on it */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:144px}
-  .hero-copy{position:relative;z-index:1;width:100%}
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:144px;padding-bottom:96px}
+  .hero-copy{min-width:0}
   .eyebrow{font:400 15px/1.4 var(--sans);color:var(--mute);display:flex;align-items:center;gap:12px}
   .eyebrow .num{font:400 13px/1 var(--mono);font-variant-numeric:tabular-nums}
-  h1{font:400 clamp(44px,6.2vw,92px)/1 var(--serif);letter-spacing:-.025em;margin:20px 0 0;max-width:12.5em;text-wrap:balance}
+  h1{font:400 clamp(44px,5.4vw,80px)/1.02 var(--serif);letter-spacing:-.025em;margin:20px 0 0;text-wrap:balance}
   .hero .actions{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
-  .scene{position:absolute;left:0;right:0;bottom:0;height:clamp(220px,25vw,380px);z-index:0;pointer-events:none}
-  .roofs{display:block;width:100%;height:100%}
-  .roofs path{fill:var(--bg);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .3s,stroke .3s}
-  .roofs .far path{stroke:var(--far)}
-  .roofs .w{fill:none;stroke-width:.9}
-  .roofs .lit{fill:var(--lit);stroke:var(--lit)}
-  .roofs .ground{fill:none}
-  .hero-stage{position:relative;z-index:1;width:100%;margin-top:auto;padding-top:64px;padding-bottom:56px;display:flex;justify-content:flex-end}
-  .prompt{width:min(600px,100%);border:1px solid var(--line);border-radius:16px;background:var(--raised);padding:28px;box-shadow:0 1px 2px rgba(31,27,22,.04),0 16px 40px -16px rgba(31,27,22,.18)}
+  .hero-stage{min-width:0}
+  .prompt{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--raised);padding:28px;box-shadow:0 1px 2px rgba(31,27,22,.04),0 16px 40px -16px rgba(31,27,22,.18)}
   :root[data-theme="dark"] .prompt{box-shadow:0 16px 40px -16px rgba(0,0,0,.6)}
   .prompt .who{display:block;font:500 13px/1 var(--sans);color:var(--mute);margin-bottom:8px}
   .prompt .q{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
@@ -114,18 +107,18 @@
   .prompt .a p{font-size:18px;line-height:1.55;color:var(--fg);min-width:0}
 
   /* sections */
-  section{padding-block:128px;border-top:1px solid var(--line)}
-  .head{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-bottom:64px;align-items:start}
+  section{padding-block:96px;border-top:1px solid var(--line)}
+  .head{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-bottom:48px;align-items:start}
   .head>.eyebrow{padding-top:20px}
   .head>div{min-width:0}
   h2{font:400 clamp(40px,5.2vw,68px)/1.04 var(--serif);letter-spacing:-.02em;text-wrap:balance}
   .lead{font-size:clamp(19px,2vw,22px);line-height:1.55;color:var(--fg);max-width:40em;margin-top:24px}
   .lead.m{color:var(--mute)}
 
-  /* stream effect (hero answer only) */
+  /* stream effect: text written like a chat answer */
   [data-stream]{min-height:1.5em}
-  .tok{opacity:0;animation:tok .24s ease-out forwards}
-  @keyframes tok{to{opacity:1}}
+  .tok{opacity:0;filter:blur(3px);animation:tok .28s ease-out forwards}
+  @keyframes tok{to{opacity:1;filter:blur(0)}}
   .caret{display:inline-block;width:.5em;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
@@ -165,7 +158,7 @@
   .stat span{display:block;margin-top:12px;font-size:15px;color:var(--mute)}
 
   /* contact */
-  .contact{text-align:center;padding-block:160px;background:var(--soft)}
+  .contact{text-align:center;padding-block:120px;background:var(--soft)}
   .contact .eyebrow{justify-content:center}
   .contact h2{font-size:clamp(52px,9vw,128px);line-height:.96;margin-top:24px}
   .contact .lead{max-width:620px;margin:32px auto 48px;color:var(--mute)}
@@ -208,12 +201,10 @@
     .menu-btn .x{display:none}
     nav.open .menu-btn .x{display:block}
     nav.open .menu-btn .burger{display:none}
-    .hero-stage{justify-content:center}
+    .hero{grid-template-columns:1fr;gap:40px;padding-bottom:72px}
   }
   @media (max-width:860px){
-    .hero{padding-top:120px}
-    .scene{height:240px}
-    .hero-stage{padding-top:48px;padding-bottom:152px}
+    .hero{padding-top:112px}
     .head{grid-template-columns:1fr;gap:20px;margin-bottom:48px}
     .head>.eyebrow{padding-top:0}
     .svc{grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:28px 0}
@@ -221,9 +212,9 @@
     .steps{grid-template-columns:1fr 1fr;gap:48px 24px}
     .stats{grid-template-columns:1fr}
     .stat+.stat{border-left:0;border-top:1px solid var(--line)}
-    section{padding-block:96px}
+    section{padding-block:72px}
     .clients{padding-block:72px 0}
-    .contact{padding-block:112px}
+    .contact{padding-block:96px}
     .logos-mq .grp{gap:80px;padding-right:80px}
     .logos-mq img{height:36px}.logos-mq .lg-commission-europeenne{height:60px}.logos-mq .lg-spf-finances{height:48px}.logos-mq .lg-bedigit{height:32px}.logos-mq .lg-inetum{height:20px}.logos-mq .lg-smals{height:44px}
   }
@@ -284,14 +275,13 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap hero-copy">
+<header class="hero wrap" id="top">
+  <div class="hero-copy">
     <div class="eyebrow rv" data-i18n="hero.eyebrow">Agence digitale à Bruxelles</div>
     <h1 class="rv" data-i18n-html="hero.title">Sites web, applications et IA <span class="m">pour les entreprises de Bruxelles</span></h1>
     <div class="actions rv"><a href="#contact" class="btn solid" data-i18n="nav.cta">Démarrer un projet</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
   </div>
-  <div class="scene"><svg class="roofs" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="far"><path d="M-40 360V140V126H-33.6V112H-27.1V98H-20.7V84H-14.3V70H-7.9V56H-0.1V70H6.3V84H12.7V98H19.1V112H25.6V126H32.0V140V360"/><path d="M32 360V178V164H42.4V150H52.9V136H63.3V122H73.7V108H86.3V122H96.7V136H107.1V150H117.6V164H128.0V178V360"/><path d="M128 360V163C128 134.2 154.9 143.8 162.6 118.2V110.2H189.4V118.2C197.1 143.8 224 134.2 224 163V360"/><path d="M224 360V137V123H236.2V109H248.4V95H260.7V81H275.3V95H287.6V109H299.8V123H312.0V137V360"/><path d="M312 360V136V122H325.3V108H338.7V94H352.0V80H368.0V94H381.3V108H394.7V122H408.0V136V360"/><path d="M408 360V162H404L418 136H518L532 162H528V360M462.0 136v-18h12v18"/><path d="M528 360V183C528 154.2 554.9 163.8 562.6 138.2V130.2H589.4V138.2C597.1 163.8 624 154.2 624 183V360"/><path d="M624 360V184C624 157.6 648.6 166.4 655.7 143.6V135.6H680.3V143.6C687.4 166.4 712 157.6 712 184V360"/><path d="M712 360V173H708L722 147H822L836 173H832V360M766.0 147v-18h12v18"/><path d="M832 360V121V107H842.0V93H852.0V79H862.0V65H874.0V79H884.0V93H894.0V107H904.0V121V360"/><path d="M904 360V167C904 138.2 930.9 147.8 938.6 122.2V114.2H965.4V122.2C973.1 147.8 1000 138.2 1000 167V360"/><path d="M1000 360V166V152H1010.4V138H1020.9V124H1031.3V110H1041.7V96H1054.3V110H1064.7V124H1075.1V138H1085.6V152H1096.0V166V360"/><path d="M1096 360V182V168H1106.0V154H1116.0V140H1126.0V126H1136.0V112H1146.0V98H1158.0V112H1168.0V126H1178.0V140H1188.0V154H1198.0V168H1208.0V182V360"/><path d="M1208 360V127V113H1214.4V99H1220.9V85H1227.3V71H1233.7V57H1240.1V43H1247.9V57H1254.3V71H1260.7V85H1267.1V99H1273.6V113H1280.0V127V360"/><path d="M1280 360V131C1280 107.0 1302.4 115.0 1308.8 95.0V87.0H1331.2V95.0C1337.6 115.0 1360 107.0 1360 131V360"/><path d="M1360 360V144C1360 117.6 1384.6 126.4 1391.7 103.6V95.6H1416.3V103.6C1423.4 126.4 1448 117.6 1448 144V360"/><path d="M1448 360V159V145H1458.0V131H1468.0V117H1478.0V103H1490.0V117H1500.0V131H1510.0V145H1520.0V159V360"/><path d="M1520 360V127C1520 98.2 1546.9 107.8 1554.6 82.2V74.2H1581.4V82.2C1589.1 107.8 1616 98.2 1616 127V360"/><path d="M1616 360V133H1612L1626 107H1758L1772 133H1768V360M1686.0 107v-18h12v18"/><path class="w" d="M-9.0 112h10v14h-10zM-22.7 314h10v16h-10zM4.7 314h10v16h-10zM-22.7 280h10v16h-10zM4.7 280h10v16h-10zM-22.7 246h10v16h-10zM4.7 246h10v16h-10zM-22.7 212h10v16h-10zM4.7 212h10v16h-10zM-22.7 178h10v16h-10zM4.7 178h10v16h-10zM75.0 150h10v14h-10zM48.5 314h10v16h-10zM75.0 314h10v16h-10zM101.5 314h10v16h-10zM48.5 280h10v16h-10zM75.0 280h10v16h-10zM101.5 280h10v16h-10zM48.5 246h10v16h-10zM75.0 246h10v16h-10zM101.5 246h10v16h-10zM48.5 212h10v16h-10zM75.0 212h10v16h-10zM101.5 212h10v16h-10zM171.0 139h10v14h-10zM144.5 314h10v16h-10zM171.0 314h10v16h-10zM197.5 314h10v16h-10zM144.5 280h10v16h-10zM171.0 280h10v16h-10zM197.5 280h10v16h-10zM144.5 246h10v16h-10zM171.0 246h10v16h-10zM197.5 246h10v16h-10zM144.5 212h10v16h-10zM171.0 212h10v16h-10zM197.5 212h10v16h-10zM144.5 178h10v16h-10zM171.0 178h10v16h-10zM197.5 178h10v16h-10zM263.0 109h10v14h-10zM238.5 314h10v16h-10zM263.0 314h10v16h-10zM287.5 314h10v16h-10zM238.5 280h10v16h-10zM263.0 280h10v16h-10zM287.5 280h10v16h-10zM238.5 246h10v16h-10zM263.0 246h10v16h-10zM287.5 246h10v16h-10zM238.5 212h10v16h-10zM263.0 212h10v16h-10zM287.5 212h10v16h-10zM238.5 178h10v16h-10zM263.0 178h10v16h-10zM287.5 178h10v16h-10zM355.0 108h10v14h-10zM328.5 314h10v16h-10zM355.0 314h10v16h-10zM381.5 314h10v16h-10zM328.5 280h10v16h-10zM355.0 280h10v16h-10zM381.5 280h10v16h-10zM328.5 246h10v16h-10zM355.0 246h10v16h-10zM381.5 246h10v16h-10zM328.5 212h10v16h-10zM355.0 212h10v16h-10zM381.5 212h10v16h-10zM328.5 178h10v16h-10zM355.0 178h10v16h-10zM381.5 178h10v16h-10zM426.0 136v-12l6-6 6 6v12zM498.0 136v-12l6-6 6 6v12zM424.0 314h10v16h-10zM450.0 314h10v16h-10zM476.0 314h10v16h-10zM502.0 314h10v16h-10zM424.0 280h10v16h-10zM450.0 280h10v16h-10zM476.0 280h10v16h-10zM502.0 280h10v16h-10zM424.0 246h10v16h-10zM450.0 246h10v16h-10zM476.0 246h10v16h-10zM502.0 246h10v16h-10zM424.0 212h10v16h-10zM450.0 212h10v16h-10zM476.0 212h10v16h-10zM502.0 212h10v16h-10zM424.0 178h10v16h-10zM450.0 178h10v16h-10zM476.0 178h10v16h-10zM502.0 178h10v16h-10zM571.0 159h10v14h-10zM544.5 314h10v16h-10zM571.0 314h10v16h-10zM597.5 314h10v16h-10zM544.5 280h10v16h-10zM571.0 280h10v16h-10zM597.5 280h10v16h-10zM544.5 246h10v16h-10zM571.0 246h10v16h-10zM597.5 246h10v16h-10zM544.5 212h10v16h-10zM571.0 212h10v16h-10zM597.5 212h10v16h-10zM663.0 160h10v14h-10zM638.5 314h10v16h-10zM663.0 314h10v16h-10zM687.5 314h10v16h-10zM638.5 280h10v16h-10zM663.0 280h10v16h-10zM687.5 280h10v16h-10zM638.5 246h10v16h-10zM663.0 246h10v16h-10zM687.5 246h10v16h-10zM638.5 212h10v16h-10zM663.0 212h10v16h-10zM687.5 212h10v16h-10zM730.0 147v-12l6-6 6 6v12zM802.0 147v-12l6-6 6 6v12zM728.0 314h10v16h-10zM754.0 314h10v16h-10zM780.0 314h10v16h-10zM806.0 314h10v16h-10zM728.0 280h10v16h-10zM754.0 280h10v16h-10zM780.0 280h10v16h-10zM806.0 280h10v16h-10zM728.0 246h10v16h-10zM754.0 246h10v16h-10zM780.0 246h10v16h-10zM806.0 246h10v16h-10zM728.0 212h10v16h-10zM754.0 212h10v16h-10zM780.0 212h10v16h-10zM806.0 212h10v16h-10zM863.0 93h10v14h-10zM849.3 314h10v16h-10zM876.7 314h10v16h-10zM849.3 280h10v16h-10zM876.7 280h10v16h-10zM849.3 246h10v16h-10zM876.7 246h10v16h-10zM849.3 212h10v16h-10zM876.7 212h10v16h-10zM849.3 178h10v16h-10zM876.7 178h10v16h-10zM849.3 144h10v16h-10zM876.7 144h10v16h-10zM947.0 143h10v14h-10zM920.5 314h10v16h-10zM947.0 314h10v16h-10zM973.5 314h10v16h-10zM920.5 280h10v16h-10zM947.0 280h10v16h-10zM973.5 280h10v16h-10zM920.5 246h10v16h-10zM947.0 246h10v16h-10zM973.5 246h10v16h-10zM920.5 212h10v16h-10zM947.0 212h10v16h-10zM973.5 212h10v16h-10zM1043.0 138h10v14h-10zM1016.5 314h10v16h-10zM1043.0 314h10v16h-10zM1069.5 314h10v16h-10zM1016.5 280h10v16h-10zM1043.0 280h10v16h-10zM1069.5 280h10v16h-10zM1016.5 246h10v16h-10zM1043.0 246h10v16h-10zM1069.5 246h10v16h-10zM1016.5 212h10v16h-10zM1043.0 212h10v16h-10zM1069.5 212h10v16h-10zM1016.5 178h10v16h-10zM1043.0 178h10v16h-10zM1069.5 178h10v16h-10zM1147.0 154h10v14h-10zM1110.4 314h10v16h-10zM1134.8 314h10v16h-10zM1159.2 314h10v16h-10zM1183.6 314h10v16h-10zM1110.4 280h10v16h-10zM1134.8 280h10v16h-10zM1159.2 280h10v16h-10zM1183.6 280h10v16h-10zM1110.4 246h10v16h-10zM1134.8 246h10v16h-10zM1159.2 246h10v16h-10zM1183.6 246h10v16h-10zM1110.4 212h10v16h-10zM1134.8 212h10v16h-10zM1159.2 212h10v16h-10zM1183.6 212h10v16h-10zM1239.0 99h10v14h-10zM1225.3 314h10v16h-10zM1252.7 314h10v16h-10zM1225.3 280h10v16h-10zM1252.7 280h10v16h-10zM1225.3 246h10v16h-10zM1252.7 246h10v16h-10zM1225.3 212h10v16h-10zM1252.7 212h10v16h-10zM1225.3 178h10v16h-10zM1252.7 178h10v16h-10zM1225.3 144h10v16h-10zM1252.7 144h10v16h-10zM1315.0 107h10v14h-10zM1300.0 314h10v16h-10zM1330.0 314h10v16h-10zM1300.0 280h10v16h-10zM1330.0 280h10v16h-10zM1300.0 246h10v16h-10zM1330.0 246h10v16h-10zM1300.0 212h10v16h-10zM1330.0 212h10v16h-10zM1300.0 178h10v16h-10zM1330.0 178h10v16h-10zM1300.0 144h10v16h-10zM1330.0 144h10v16h-10zM1399.0 120h10v14h-10zM1374.5 314h10v16h-10zM1399.0 314h10v16h-10zM1423.5 314h10v16h-10zM1374.5 280h10v16h-10zM1399.0 280h10v16h-10zM1423.5 280h10v16h-10zM1374.5 246h10v16h-10zM1399.0 246h10v16h-10zM1423.5 246h10v16h-10zM1374.5 212h10v16h-10zM1399.0 212h10v16h-10zM1423.5 212h10v16h-10zM1374.5 178h10v16h-10zM1399.0 178h10v16h-10zM1423.5 178h10v16h-10zM1479.0 131h10v14h-10zM1465.3 314h10v16h-10zM1492.7 314h10v16h-10zM1465.3 280h10v16h-10zM1492.7 280h10v16h-10zM1465.3 246h10v16h-10zM1492.7 246h10v16h-10zM1465.3 212h10v16h-10zM1492.7 212h10v16h-10zM1465.3 178h10v16h-10zM1492.7 178h10v16h-10zM1563.0 103h10v14h-10zM1536.5 314h10v16h-10zM1563.0 314h10v16h-10zM1589.5 314h10v16h-10zM1536.5 280h10v16h-10zM1563.0 280h10v16h-10zM1589.5 280h10v16h-10zM1536.5 246h10v16h-10zM1563.0 246h10v16h-10zM1589.5 246h10v16h-10zM1536.5 212h10v16h-10zM1563.0 212h10v16h-10zM1589.5 212h10v16h-10zM1536.5 178h10v16h-10zM1563.0 178h10v16h-10zM1589.5 178h10v16h-10zM1536.5 144h10v16h-10zM1563.0 144h10v16h-10zM1589.5 144h10v16h-10zM1640.4 107v-12l6-6 6 6v12zM1731.6 107v-12l6-6 6 6v12zM1633.0 314h10v16h-10zM1660.0 314h10v16h-10zM1687.0 314h10v16h-10zM1714.0 314h10v16h-10zM1741.0 314h10v16h-10zM1633.0 280h10v16h-10zM1660.0 280h10v16h-10zM1687.0 280h10v16h-10zM1714.0 280h10v16h-10zM1741.0 280h10v16h-10zM1633.0 246h10v16h-10zM1660.0 246h10v16h-10zM1687.0 246h10v16h-10zM1714.0 246h10v16h-10zM1741.0 246h10v16h-10zM1633.0 212h10v16h-10zM1660.0 212h10v16h-10zM1687.0 212h10v16h-10zM1714.0 212h10v16h-10zM1741.0 212h10v16h-10zM1633.0 178h10v16h-10zM1660.0 178h10v16h-10zM1687.0 178h10v16h-10zM1714.0 178h10v16h-10zM1741.0 178h10v16h-10z"/></g><g class="near"><path d="M-20 360V245V231H-14.3V217H-8.6V203H-2.9V189H2.9V175H8.6V161H15.4V175H21.1V189H26.9V203H32.6V217H38.3V231H44.0V245V360"/><path d="M44 360V241V227H52.7V213H61.4V199H70.1V185H78.8V171H89.2V185H97.9V199H106.6V213H115.3V227H124.0V241V360"/><path d="M124 360V251V237H134.0V223H144.0V209H154.0V195H164.0V181H174.0V167H186.0V181H196.0V195H206.0V209H216.0V223H226.0V237H236.0V251V360"/><path d="M236 360V217C236 193.0 258.4 201.0 264.8 181.0V173.0H287.2V181.0C293.6 201.0 316 193.0 316 217V360"/><path d="M316 360V160H386V360M310 160h82M326 160V120H376V160M332 120V90H370V120M338 90L351.0 10L364 90M351.0 10v-14M330 336V270a5 5 0 0 1 10 0V336zM346 336V270a5 5 0 0 1 10 0V336zM362 336V270a5 5 0 0 1 10 0V336zM344 146h14v-18h-14z"/><path d="M386 360V197C386 168.2 412.9 177.8 420.6 152.2V144.2H447.4V152.2C455.1 177.8 482 168.2 482 197V360"/><path d="M482 360V252C482 225.6 506.6 234.4 513.7 211.6V203.6H538.3V211.6C545.4 234.4 570 225.6 570 252V360"/><path d="M570 360V200H566L580 174H696L710 200H706V360M632.0 174v-18h12v18"/><path d="M706 360V253C706 233.8 723.9 240.2 729.0 225.8V217.8H747.0V225.8C752.1 240.2 770 233.8 770 253V360"/><path d="M770 360V187H766L780 161H896L910 187H906V360M832.0 161v-18h12v18"/><path d="M906 360V224H902L916 198H1032L1046 224H1042V360M968.0 198v-18h12v18"/><path d="M1042 360V216H1038L1052 190H1184L1198 216H1194V360M1112.0 190v-18h12v18"/><path d="M1194 360V215V201H1206.2V187H1218.4V173H1230.7V159H1245.3V173H1257.6V187H1269.8V201H1282.0V215V360"/><path d="M1282 360V253C1282 226.6 1306.6 235.4 1313.7 212.6V204.6H1338.3V212.6C1345.4 235.4 1370 226.6 1370 253V360"/><path d="M1370 360V244V230H1377.1V216H1384.3V202H1391.4V188H1398.6V174H1405.7V160H1414.3V174H1421.4V188H1428.6V202H1435.7V216H1442.9V230H1450.0V244V360"/><path d="M1450 360V197V183H1462.2V169H1474.4V155H1486.7V141H1501.3V155H1513.6V169H1525.8V183H1538.0V197V360"/><path d="M1538 360V190V176H1547.6V162H1557.1V148H1566.7V134H1576.3V120H1587.7V134H1597.3V148H1606.9V162H1616.4V176H1626.0V190V360"/><path class="w" d="M7.0 217h10v14h-10zM-5.3 314h10v16h-10zM19.3 314h10v16h-10zM-5.3 280h10v16h-10zM19.3 280h10v16h-10zM79.0 213h10v14h-10zM64.0 314h10v16h-10zM94.0 314h10v16h-10zM64.0 280h10v16h-10zM94.0 280h10v16h-10zM175.0 223h10v14h-10zM138.4 314h10v16h-10zM162.8 314h10v16h-10zM187.2 314h10v16h-10zM211.6 314h10v16h-10zM138.4 280h10v16h-10zM162.8 280h10v16h-10zM187.2 280h10v16h-10zM211.6 280h10v16h-10zM271.0 193h10v14h-10zM256.0 314h10v16h-10zM286.0 314h10v16h-10zM256.0 280h10v16h-10zM286.0 280h10v16h-10zM256.0 246h10v16h-10zM286.0 246h10v16h-10zM429.0 173h10v14h-10zM402.5 314h10v16h-10zM429.0 314h10v16h-10zM455.5 314h10v16h-10zM402.5 280h10v16h-10zM429.0 280h10v16h-10zM455.5 280h10v16h-10zM402.5 246h10v16h-10zM429.0 246h10v16h-10zM455.5 246h10v16h-10zM402.5 212h10v16h-10zM429.0 212h10v16h-10zM455.5 212h10v16h-10zM521.0 228h10v14h-10zM496.5 314h10v16h-10zM521.0 314h10v16h-10zM545.5 314h10v16h-10zM496.5 280h10v16h-10zM521.0 280h10v16h-10zM545.5 280h10v16h-10zM591.2 174v-12l6-6 6 6v12zM672.8 174v-12l6-6 6 6v12zM589.2 314h10v16h-10zM618.4 314h10v16h-10zM647.6 314h10v16h-10zM676.8 314h10v16h-10zM589.2 280h10v16h-10zM618.4 280h10v16h-10zM647.6 280h10v16h-10zM676.8 280h10v16h-10zM589.2 246h10v16h-10zM618.4 246h10v16h-10zM647.6 246h10v16h-10zM676.8 246h10v16h-10zM589.2 212h10v16h-10zM618.4 212h10v16h-10zM647.6 212h10v16h-10zM676.8 212h10v16h-10zM733.0 229h10v14h-10zM720.7 314h10v16h-10zM745.3 314h10v16h-10zM720.7 280h10v16h-10zM745.3 280h10v16h-10zM791.2 161v-12l6-6 6 6v12zM872.8 161v-12l6-6 6 6v12zM789.2 314h10v16h-10zM818.4 314h10v16h-10zM847.6 314h10v16h-10zM876.8 314h10v16h-10zM789.2 280h10v16h-10zM818.4 280h10v16h-10zM847.6 280h10v16h-10zM876.8 280h10v16h-10zM789.2 246h10v16h-10zM818.4 246h10v16h-10zM847.6 246h10v16h-10zM876.8 246h10v16h-10zM789.2 212h10v16h-10zM818.4 212h10v16h-10zM847.6 212h10v16h-10zM876.8 212h10v16h-10zM927.2 198v-12l6-6 6 6v12zM1008.8 198v-12l6-6 6 6v12zM925.2 314h10v16h-10zM954.4 314h10v16h-10zM983.6 314h10v16h-10zM1012.8 314h10v16h-10zM925.2 280h10v16h-10zM954.4 280h10v16h-10zM983.6 280h10v16h-10zM1012.8 280h10v16h-10zM925.2 246h10v16h-10zM954.4 246h10v16h-10zM983.6 246h10v16h-10zM1012.8 246h10v16h-10zM1066.4 190v-12l6-6 6 6v12zM1157.6 190v-12l6-6 6 6v12zM1059.0 314h10v16h-10zM1086.0 314h10v16h-10zM1113.0 314h10v16h-10zM1140.0 314h10v16h-10zM1167.0 314h10v16h-10zM1059.0 280h10v16h-10zM1086.0 280h10v16h-10zM1113.0 280h10v16h-10zM1140.0 280h10v16h-10zM1167.0 280h10v16h-10zM1059.0 246h10v16h-10zM1086.0 246h10v16h-10zM1113.0 246h10v16h-10zM1140.0 246h10v16h-10zM1167.0 246h10v16h-10zM1233.0 187h10v14h-10zM1208.5 314h10v16h-10zM1233.0 314h10v16h-10zM1257.5 314h10v16h-10zM1208.5 280h10v16h-10zM1233.0 280h10v16h-10zM1257.5 280h10v16h-10zM1208.5 246h10v16h-10zM1233.0 246h10v16h-10zM1257.5 246h10v16h-10zM1321.0 229h10v14h-10zM1296.5 314h10v16h-10zM1321.0 314h10v16h-10zM1345.5 314h10v16h-10zM1296.5 280h10v16h-10zM1321.0 280h10v16h-10zM1345.5 280h10v16h-10zM1405.0 216h10v14h-10zM1390.0 314h10v16h-10zM1420.0 314h10v16h-10zM1390.0 280h10v16h-10zM1420.0 280h10v16h-10zM1489.0 169h10v14h-10zM1464.5 314h10v16h-10zM1489.0 314h10v16h-10zM1513.5 314h10v16h-10zM1464.5 280h10v16h-10zM1489.0 280h10v16h-10zM1513.5 280h10v16h-10zM1464.5 246h10v16h-10zM1489.0 246h10v16h-10zM1513.5 246h10v16h-10zM1464.5 212h10v16h-10zM1489.0 212h10v16h-10zM1513.5 212h10v16h-10zM1577.0 162h10v14h-10zM1552.5 314h10v16h-10zM1577.0 314h10v16h-10zM1601.5 314h10v16h-10zM1552.5 280h10v16h-10zM1577.0 280h10v16h-10zM1601.5 280h10v16h-10zM1552.5 246h10v16h-10zM1577.0 246h10v16h-10zM1601.5 246h10v16h-10zM1552.5 212h10v16h-10zM1577.0 212h10v16h-10zM1601.5 212h10v16h-10z"/><path class="lit" d="M211.6 314h10v16h-10z"/></g><path class="ground" d="M0 359.5H1600"/></svg></div>
-  <div class="wrap hero-stage">
+  <div class="hero-stage">
   <div class="prompt rv">
     <div class="q"><span class="who" data-i18n="hero.you">Vous</span><p data-i18n="hero.q">Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise&nbsp;?</p></div>
     <div class="a"><img class="av" src="logos/idiz-tech.png" alt="" width="30" height="30">
@@ -308,20 +298,20 @@
       <div class="eyebrow rv"><span class="num">01</span><span data-i18n="svc.eyebrow">Services</span></div>
       <div>
         <h2 class="rv" data-i18n-html="svc.title">Ce que nous faisons</h2>
-        <p class="lead m" data-i18n="svc.lead">Une équipe compacte qui vous accompagne du premier croquis à la mise en ligne</p>
+        <p class="lead m" data-stream data-i18n="svc.lead">Une équipe compacte qui vous accompagne du premier croquis à la mise en ligne</p>
       </div>
     </div>
     <div class="services">
       <article class="svc rv"><span class="n">01</span>
-        <h3 data-i18n="svc.1.t">Sites web</h3><p data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
+        <h3 data-i18n="svc.1.t">Sites web</h3><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
       <article class="svc rv"><span class="n">02</span>
-        <h3 data-i18n="svc.2.t">Applications</h3><p data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
+        <h3 data-i18n="svc.2.t">Applications</h3><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
       <article class="svc rv"><span class="n">03</span>
-        <h3 data-i18n="svc.3.t">Support IT</h3><p data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
+        <h3 data-i18n="svc.3.t">Support IT</h3><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
       <article class="svc rv"><span class="n">04</span>
-        <h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><p data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
+        <h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
       <article class="svc rv"><span class="n">05</span>
-        <h3 data-i18n="svc.5.t">Intégration de l'IA</h3><p data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents. Nous intégrons l'IA dans vos outils et dans votre société, de manière sûre et concrète.</p></article>
+        <h3 data-i18n="svc.5.t">Intégration de l'IA</h3><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents. Nous intégrons l'IA dans vos outils et dans votre société, de manière sûre et concrète.</p></article>
     </div>
   </div>
 </section>
@@ -340,14 +330,14 @@
       <div class="eyebrow rv"><span class="num">02</span><span data-i18n="m.eyebrow">Méthode</span></div>
       <div>
         <h2 class="rv" data-i18n-html="m.title">Comment nous travaillons</h2>
-        <p class="lead m" data-i18n="m.lead">Un processus en quatre étapes, transparent du début à la fin</p>
+        <p class="lead m" data-stream data-i18n="m.lead">Un processus en quatre étapes, transparent du début à la fin</p>
       </div>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="n">01</div><h3 data-i18n="m.1.t">Écoute</h3><p data-i18n="m.1.d">Nous comprenons vos objectifs, vos contraintes et votre public.</p></div>
-      <div class="step rv"><div class="n">02</div><h3 data-i18n="m.2.t">Design</h3><p data-i18n="m.2.d">Des maquettes validées ensemble avant la moindre ligne de code.</p></div>
-      <div class="step rv"><div class="n">03</div><h3 data-i18n="m.3.t">Développement</h3><p data-i18n="m.3.d">Un code propre, testé et pensé pour durer.</p></div>
-      <div class="step rv"><div class="n">04</div><h3 data-i18n="m.4.t">Lancement</h3><p data-i18n="m.4.d">Mise en ligne, formation et suivi après livraison.</p></div>
+      <div class="step rv"><div class="n">01</div><h3 data-i18n="m.1.t">Écoute</h3><p data-stream data-i18n="m.1.d">Nous comprenons vos objectifs, vos contraintes et votre public.</p></div>
+      <div class="step rv"><div class="n">02</div><h3 data-i18n="m.2.t">Design</h3><p data-stream data-i18n="m.2.d">Des maquettes validées ensemble avant la moindre ligne de code.</p></div>
+      <div class="step rv"><div class="n">03</div><h3 data-i18n="m.3.t">Développement</h3><p data-stream data-i18n="m.3.d">Un code propre, testé et pensé pour durer.</p></div>
+      <div class="step rv"><div class="n">04</div><h3 data-i18n="m.4.t">Lancement</h3><p data-stream data-i18n="m.4.d">Mise en ligne, formation et suivi après livraison.</p></div>
     </div>
   </div>
 </section>
@@ -358,7 +348,7 @@
       <div class="eyebrow rv"><span class="num">03</span><span data-i18n="a.eyebrow">À propos</span></div>
       <div>
         <h2 class="rv" data-i18n-html="a.title">Une agence indépendante, basée à Bruxelles</h2>
-        <p class="lead" data-i18n="a.lead">Depuis 2021, Idiz Tech accompagne des indépendants, des PME, de grandes entreprises et des institutions publiques dans leurs projets digitaux. Pas de jargon, pas de surprise : un interlocuteur unique et des résultats concrets.</p>
+        <p class="lead" data-stream data-i18n="a.lead">Depuis 2021, Idiz Tech accompagne des indépendants, des PME, de grandes entreprises et des institutions publiques dans leurs projets digitaux. Pas de jargon, pas de surprise : un interlocuteur unique et des résultats concrets.</p>
       </div>
     </div>
     <div class="stats">
@@ -389,7 +379,7 @@
   <div class="wrap">
     <div class="eyebrow rv"><span class="num">05</span><span data-i18n="c.eyebrow">Contact</span></div>
     <h2 class="rv" data-i18n-html="c.title">Parlons de<br><span class="m">votre projet</span></h2>
-    <p class="lead" data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
+    <p class="lead" data-stream data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
     <div class="ctas rv">
       <a class="btn solid" id="mail-link" href="mailto:info@idiztech.be">info@idiztech.be →</a>
       <a class="btn" id="tel-link" href="tel:+32484958344" aria-label="Appeler le +32 484 95 83 44"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+32 484 95 83 44</a>

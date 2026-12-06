@@ -100,9 +100,9 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
         const hidden = [...document.querySelectorAll('.rv')].filter(e => getComputedStyle(e).opacity < 0.99).length;
         const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => e.style.visibility === 'hidden' || !e.textContent.trim()).length;
-        // elements sticking out of the viewport (excluding the marquee and the hero drawing, both clipped on purpose)
+        // elements sticking out of the viewport (excluding the marquee, which is clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
-          if (e.closest('.logos-mq') || e.closest('.mnav') || e.closest('.scene')) return false;
+          if (e.closest('.logos-mq') || e.closest('.mnav')) return false;
           const b = e.getBoundingClientRect(); return b.width && (b.right > cw + 1 || b.left < -1);
         }).map(e => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : '')).slice(0, 5);
         const carets = document.querySelectorAll('.caret').length;
@@ -304,14 +304,18 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 7. Animations */
   console.log('\nAnimations');
-  await test('seule la réponse du haut de page s\'écrit, le reste du texte est déjà en place', async () => {
+  await test('le texte s\'écrit par petits groupes de mots au scroll, avec le curseur, puis il disparaît', async () => {
     const { ctx, page } = await openPage(browser, URL);
     await page.evaluate(() => document.querySelector('#services').scrollIntoView());
-    await page.waitForTimeout(400);
-    const r = await page.evaluate(() => ({ streams: [...document.querySelectorAll('[data-stream]')].map(e => e.dataset.i18n), lead: document.querySelector('[data-i18n="svc.lead"]').textContent.trim() }));
+    await page.waitForFunction(() => document.querySelector('[data-i18n="svc.lead"] .tok'), null, { timeout: 4000 });
+    const mid = await page.evaluate(() => { const e = document.querySelector('[data-i18n="svc.lead"]'); return [!!e.querySelector('.caret'), e.textContent.length]; });
+    await page.waitForTimeout(2500);
+    const end = await page.evaluate(() => { const e = document.querySelector('[data-i18n="svc.lead"]'); return [!!e.querySelector('.caret'), e.textContent.trim()]; });
     await ctx.close();
-    assert(r.streams.join() === 'hero.a', 'textes animés : ' + r.streams.join(', '));
-    assert(r.lead === I18N.fr['svc.lead'], 'texte des services : ' + r.lead);
+    assert(mid[0], 'pas de curseur pendant l\'écriture');
+    assert(mid[1] < I18N.fr['svc.lead'].length, 'le texte était déjà complet (pas d\'effet)');
+    assert(!end[0], 'le curseur reste affiché');
+    assert(end[1] === I18N.fr['svc.lead'], 'texte final différent');
   });
   await test('le haut de page commence à écrire tout de suite (< 1 s) et finit en moins de 3 s', async () => {
     const { ctx, page } = await openPage(browser, URL);
