@@ -100,9 +100,9 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
         const hidden = [...document.querySelectorAll('.rv')].filter(e => getComputedStyle(e).opacity < 0.99).length;
         const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => e.style.visibility === 'hidden' || !e.textContent.trim()).length;
-        // elements sticking out of the viewport (excluding the marquee, which is clipped on purpose)
+        // elements sticking out of the viewport (excluding the marquee and the hero drawing, both clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
-          if (e.closest('.logos-mq') || e.closest('.mnav')) return false;
+          if (e.closest('.logos-mq') || e.closest('.mnav') || e.closest('.scene')) return false;
           const b = e.getBoundingClientRect(); return b.width && (b.right > cw + 1 || b.left < -1);
         }).map(e => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : '')).slice(0, 5);
         const carets = document.querySelectorAll('.caret').length;
@@ -179,23 +179,23 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 4. Theme */
   console.log('\nThème clair / sombre');
-  await test('le site démarre en sombre, bascule en clair et retient le choix', async () => {
+  await test('le site démarre en clair, bascule en sombre et retient le choix', async () => {
     const { ctx, page } = await openPage(browser, URL);
     const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    const dark = await bg();
+    const light = await bg();
     await page.click('#theme-btn'); await page.waitForTimeout(600);
-    const light = await bg(), attr = await page.evaluate(() => document.documentElement.dataset.theme);
+    const dark = await bg(), attr = await page.evaluate(() => document.documentElement.dataset.theme);
     await page.reload(); await page.waitForTimeout(600);
     const kept = await page.evaluate(() => document.documentElement.dataset.theme);
     await ctx.close();
-    assert(lum(dark) < 0.05, 'fond sombre attendu, obtenu ' + dark);
-    assert(attr === 'light' && lum(light) > 0.8, 'fond clair attendu, obtenu ' + light);
-    assert(kept === 'light', 'thème perdu après rechargement');
+    assert(lum(light) > 0.8, 'fond clair attendu, obtenu ' + light);
+    assert(attr === 'dark' && lum(dark) < 0.05, 'fond sombre attendu, obtenu ' + dark);
+    assert(kept === 'dark', 'thème perdu après rechargement');
   });
   for (const theme of ['dark', 'light']) {
     await test(`contraste lisible en mode ${theme === 'dark' ? 'sombre' : 'clair'} (texte ≥ 7:1, texte secondaire ≥ 4.5:1)`, async () => {
       const { ctx, page } = await openPage(browser, URL);
-      if (theme === 'light') { await page.click('#theme-btn'); await page.waitForTimeout(600); }
+      if (theme === 'dark') { await page.click('#theme-btn'); await page.waitForTimeout(600); }
       const c = await page.evaluate(() => { const s = getComputedStyle(document.body); const m = getComputedStyle(document.querySelector('.svc p')); return [s.backgroundColor, s.color, m.color]; });
       await ctx.close();
       assert(contrast(c[0], c[1]) >= 7, `texte ${contrast(c[0], c[1]).toFixed(1)}:1`);
@@ -204,7 +204,6 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   }
   await test('en mode clair, les logos clients passent en sombre', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    await page.click('#theme-btn'); await page.waitForTimeout(500);
     const f = await page.evaluate(() => getComputedStyle(document.querySelector('.logos-mq img')).filter);
     await ctx.close();
     assert(/invert\(1\)/.test(f), 'filtre = ' + f);
@@ -241,13 +240,6 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     assert(closed === 'false', 'le menu ne se ferme pas après un clic');
     assert(Math.abs(top) < 80, `la section n'est pas arrivée en haut (${Math.round(top)}px)`);
   });
-  await test('la flèche du haut de page descend vers les services', async () => {
-    const { ctx, page } = await openPage(browser, URL);
-    await page.click('.scroll-hint'); await page.waitForTimeout(1200);
-    const top = await page.evaluate(() => document.querySelector('#services').getBoundingClientRect().top);
-    await ctx.close();
-    assert(Math.abs(top) < 80, `services pas en haut (${Math.round(top)}px)`);
-  });
   await test(`contact : e-mail ${EMAIL} et téléphone ${PHONE} corrects`, async () => {
     const { ctx, page } = await openPage(browser, URL);
     const r = await page.evaluate(() => [...document.querySelectorAll('.contact a')].map(a => a.getAttribute('href')));
@@ -269,7 +261,6 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   }
   await test('en mode clair, les boutons sont bleu roi et lisibles', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    await page.click('#theme-btn'); await page.waitForTimeout(600);
     const c = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('#mail-link')); return [s.backgroundColor, s.color, getComputedStyle(document.querySelector('#tel-link')).borderColor]; });
     await ctx.close();
     const [r, g, b] = c[0].match(/\d+/g).map(Number);

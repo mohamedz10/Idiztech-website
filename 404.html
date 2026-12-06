@@ -8,21 +8,21 @@
 <link rel="icon" type="image/png" href="/logos/idiz-tech.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-  :root{--bg:#0a0a0a;--fg:#f4f4f2;--mute:#8f8f8b;--line:#262626;--accent:#f4f4f2;--on-accent:#0a0a0a;color-scheme:dark}
-  :root[data-theme="light"]{--bg:#f5f5f2;--fg:#0b0b0b;--mute:#63635f;--line:#dcdcd7;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
+  :root{--bg:#f6f3ec;--fg:#1f1b16;--mute:#665e53;--line:#e2dccf;--soft:#efeae0;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
+  :root[data-theme="dark"]{--bg:#161513;--fg:#efe9de;--mute:#a39c90;--line:#2c2925;--soft:#1c1a18;--accent:#efe9de;--on-accent:#161513;color-scheme:dark}
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;
-    background:var(--bg);color:var(--fg);font:400 17px/1.6 "Inter",system-ui,sans-serif;
+    background:var(--bg);color:var(--fg);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;
     padding:40px max(24px,env(safe-area-inset-left,0px)) 40px max(24px,env(safe-area-inset-right,0px))}
   img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
   .code{font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
   h1{font:400 clamp(44px,8vw,96px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
   h1 .m{color:var(--mute)}
   p{color:var(--mute);max-width:32em}
-  a.btn{display:inline-flex;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);align-items:center;height:44px;padding:0 20px;border-radius:22px;font-size:14px;font-weight:500;text-decoration:none;margin-top:8px;transition:background-color .2s,color .2s}
+  a.btn{display:inline-flex;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);align-items:center;height:44px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;margin-top:8px;transition:background-color .2s,color .2s}
   a.btn:hover{background:transparent;color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 </style>

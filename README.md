@@ -1,6 +1,6 @@
 # Idiz Tech · site web
 
-Site vitrine statique de [Idiz Tech](https://www.idiztech.be) : noir et blanc, mode clair (boutons bleu roi), FR / NL / EN, texte qui s'écrit au scroll façon IA, bande de logos clients.
+Site vitrine statique de [Idiz Tech](https://www.idiztech.be) : papier et encre, mode clair par défaut (boutons bleu roi) et mode sombre, FR / NL / EN, texte qui s'écrit au scroll façon IA, bande de logos clients.
 
 ## Contenu
 
