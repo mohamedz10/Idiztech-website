@@ -1,6 +1,6 @@
 # Idiz Tech · site web
 
-Site vitrine statique de [Idiz Tech](https://www.idiztech.be) : papier et encre, mode clair par défaut (boutons bleu roi) et mode sombre, FR / NL / EN, texte qui s'écrit au scroll façon IA, bande de logos clients.
+Site vitrine statique de [Idiz Tech](https://www.idiztech.be) : inspiré des plaques de rue bruxelloises (émail bleu, lettres blanches, deux langues). Mode clair par défaut et mode sombre, FR / NL / EN.
 
 ## Contenu
 
@@ -8,7 +8,7 @@ Site vitrine statique de [Idiz Tech](https://www.idiztech.be) : papier et encre,
 |---|---|
 | `index.html` | Tout le site (HTML, CSS, JS, traductions) |
 | `logos/` | Logo Idiz Tech et logos clients |
-| `tests/site.test.js` | Agent de test (Playwright, 47 vérifications) |
+| `tests/site.test.js` | Agent de test (Playwright, 63 vérifications) |
 | `build-artifact.py` | Génère une version autonome avec les logos intégrés |
 
 Seuls `index.html` et `logos/` sont nécessaires en ligne.

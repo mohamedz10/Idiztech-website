@@ -98,21 +98,19 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
       await scrollThrough(page);
       const r = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
-        const hidden = [...document.querySelectorAll('.rv')].filter(e => getComputedStyle(e).opacity < 0.99).length;
         const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => e.style.visibility === 'hidden' || !e.textContent.trim()).length;
-        // elements sticking out of the viewport (excluding the marquee, which is clipped on purpose)
+        // elements sticking out of the viewport (the closed mobile menu is clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
-          if (e.closest('.logos-mq') || e.closest('.mnav')) return false;
+          if (e.closest('.mnav')) return false;
           const b = e.getBoundingClientRect(); return b.width && (b.right > cw + 1 || b.left < -1);
         }).map(e => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : '')).slice(0, 5);
         const carets = document.querySelectorAll('.caret').length;
-        return { sw, cw, hidden, invisible, wide, carets };
+        return { sw, cw, invisible, wide, carets };
       });
       await ctx.close();
       assert(!problems.length, problems.join('\n'));
       assert(r.sw <= r.cw, `scroll horizontal : ${r.sw}px > ${r.cw}px`);
       assert(!r.wide.length, 'éléments qui sortent de l\'écran : ' + r.wide.join(', '));
-      assert(!r.hidden, `${r.hidden} bloc(s) jamais apparus`);
       assert(!r.invisible, `${r.invisible} texte(s) animé(s) vides ou cachés`);
       assert(!r.carets, `${r.carets} curseur(s) clignotant(s) restés à l'écran`);
     });
@@ -163,13 +161,12 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   }
   await test('changer de langue pendant qu\'un texte s\'écrit donne le bon texte final', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    await page.evaluate(() => document.querySelector('#apropos').scrollIntoView());
-    await page.waitForTimeout(500);
+    await page.waitForFunction(() => document.querySelector('[data-i18n="hero.a"] .tok'));
     await page.click('.langs [data-lang="nl"]');
     await page.waitForTimeout(2500);
-    const t = await page.evaluate(() => document.querySelector('[data-i18n="a.lead"]').textContent.trim());
+    const t = await page.evaluate(() => document.querySelector('[data-i18n="hero.a"]').textContent.trim());
     await ctx.close();
-    assert(t === I18N.nl['a.lead'], 'texte final : ' + t.slice(0, 60));
+    assert(t === I18N.nl['hero.a'], 'texte final : ' + t.slice(0, 60));
   });
   await test('la langue du navigateur est utilisée à la première visite (nl-BE → NL)', async () => {
     const { ctx, page } = await openPage(browser, URL, { locale: 'nl-BE' });
@@ -204,7 +201,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   }
   await test('en mode clair, les logos clients passent en sombre', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    const f = await page.evaluate(() => getComputedStyle(document.querySelector('.logos-mq img')).filter);
+    const f = await page.evaluate(() => getComputedStyle(document.querySelector('.logos img')).filter);
     await ctx.close();
     assert(/invert\(1\)/.test(f), 'filtre = ' + f);
   });
@@ -271,28 +268,24 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 6. Client logos */
   console.log('\nLogos clients');
-  for (const w of [390, 1440]) {
-    await test(`${w}px : les 16 logos se chargent, ne se chevauchent pas et défilent`, async () => {
+  for (const w of [320, 390, 1440]) {
+    await test(`${w}px : les 8 logos se chargent, sont tous visibles, sans chevauchement ni déformation`, async () => {
       const { ctx, page, problems } = await openPage(browser, URL, { viewport: { width: w, height: 900 } });
-      await page.evaluate(() => document.querySelector('#clients').scrollIntoView());
-      await page.waitForTimeout(800);
       const r = await page.evaluate(() => {
-        const imgs = [...document.querySelectorAll('.logos-mq img')];
-        const broken = imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
-        const rects = [...document.querySelectorAll('.logos-mq .grp')[0].querySelectorAll('img')].map(i => i.getBoundingClientRect());
-        const overlaps = rects.slice(1).filter((b, k) => b.left - rects[k].right < 40).length;
-        const squished = imgs.filter(i => Math.abs(i.getBoundingClientRect().width / i.getBoundingClientRect().height - i.naturalWidth / i.naturalHeight) > 0.05).length;
-        return { n: imgs.length, broken, overlaps, squished, x: document.querySelector('.logos-mq .track').getBoundingClientRect().left };
+        const imgs = [...document.querySelectorAll('.logos img')], rects = imgs.map(i => i.getBoundingClientRect());
+        const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        return { n: imgs.length,
+          broken: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
+          overlaps: rects.filter((a, k) => rects.some((b, j) => j > k && hit(a, b))).length,
+          off: rects.filter(b => b.left < 0 || b.right > innerWidth).length,
+          squished: imgs.filter((i, k) => getComputedStyle(i).objectFit !== 'contain' && Math.abs(rects[k].width / rects[k].height - i.naturalWidth / i.naturalHeight) > 0.05).length };
       });
-      await page.waitForTimeout(1000);
-      const x2 = await page.evaluate(() => document.querySelector('.logos-mq .track').getBoundingClientRect().left);
       await ctx.close();
       assert(!problems.length, problems.join('\n'));
-      assert(r.n === 16, `${r.n} logos au lieu de 16`);
+      assert(r.n === 8, `${r.n} logos au lieu de 8`);
       assert(!r.broken.length, 'logos cassés : ' + r.broken.join(', '));
-      assert(!r.overlaps, `${r.overlaps} logo(s) trop proches (< 40px)`);
+      assert(!r.overlaps && !r.off, `${r.overlaps} chevauchement(s), ${r.off} hors écran`);
       assert(!r.squished, `${r.squished} logo(s) déformés`);
-      assert(x2 < r.x, 'la bande de logos ne défile pas');
     });
   }
   await test('chaque logo a un texte alternatif (ou est marqué décoratif)', async () => {
@@ -304,19 +297,6 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 7. Animations */
   console.log('\nAnimations');
-  await test('le texte s\'écrit par petits groupes de mots au scroll, avec le curseur, puis il disparaît', async () => {
-    const { ctx, page } = await openPage(browser, URL);
-    await page.evaluate(() => document.querySelector('#services').scrollIntoView());
-    await page.waitForFunction(() => document.querySelector('[data-i18n="svc.lead"] .tok'), null, { timeout: 4000 });
-    const mid = await page.evaluate(() => { const e = document.querySelector('[data-i18n="svc.lead"]'); return [!!e.querySelector('.caret'), e.textContent.length]; });
-    await page.waitForTimeout(2500);
-    const end = await page.evaluate(() => { const e = document.querySelector('[data-i18n="svc.lead"]'); return [!!e.querySelector('.caret'), e.textContent.trim()]; });
-    await ctx.close();
-    assert(mid[0], 'pas de curseur pendant l\'écriture');
-    assert(mid[1] < I18N.fr['svc.lead'].length, 'le texte était déjà complet (pas d\'effet)');
-    assert(!end[0], 'le curseur reste affiché');
-    assert(end[1] === I18N.fr['svc.lead'], 'texte final différent');
-  });
   await test('le haut de page commence à écrire tout de suite (< 1 s) et finit en moins de 3 s', async () => {
     const { ctx, page } = await openPage(browser, URL);
     const t0 = Date.now();
@@ -328,24 +308,21 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     assert(start < 1000, `démarre trop tard : ${start} ms`);
     assert(total < 3000, `trop lent : ${total} ms`);
   });
-  await test('les compteurs finissent sur 2021, 100% et 24h', async () => {
+  await test('chaque plaque de service porte aussi le nom dans une autre langue', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    await page.evaluate(() => document.querySelector('.stats').scrollIntoView({ block: 'center' }));
-    await page.waitForTimeout(2500);
-    const v = await page.evaluate(() => [...document.querySelectorAll('[data-count]')].map(e => e.textContent));
+    const v = await page.evaluate(() => [...document.querySelectorAll('.svc .plate')].map(p => [p.querySelector('h3').textContent, p.querySelector('.o').textContent]));
     await ctx.close();
-    assert(v.join() === '2021,100%,24h', 'valeurs : ' + v.join(', '));
+    assert(v.length === 5 && v.every(([a, b]) => a && b && a !== b), JSON.stringify(v));
   });
   await test('« réduire les animations » : tout le texte est visible tout de suite', async () => {
     const { ctx, page } = await openPage(browser, URL, { reducedMotion: 'reduce' });
     await page.waitForTimeout(300);
     const r = await page.evaluate(() => ({
       hidden: [...document.querySelectorAll('[data-stream]')].filter(e => e.style.visibility === 'hidden' || !e.textContent.trim()).length,
-      faded: [...document.querySelectorAll('.rv')].filter(e => getComputedStyle(e).opacity < 0.99).length,
       toks: document.querySelectorAll('.tok').length,
     }));
     await ctx.close();
-    assert(!r.hidden && !r.faded && !r.toks, JSON.stringify(r));
+    assert(!r.hidden && !r.toks, JSON.stringify(r));
   });
 
   /* 8. Accessibility basics */
