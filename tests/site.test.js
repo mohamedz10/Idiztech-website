@@ -297,6 +297,23 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 7. Animations */
   console.log('\nAnimations');
+  await test('le texte s\'écrit par petits groupes de mots au scroll, avec le curseur, puis il disparaît', async () => {
+    const { ctx, page } = await openPage(browser, URL);
+    const n = await page.evaluate(() => document.querySelectorAll('[data-stream]').length);
+    const sel = '[data-i18n="svc.1.d"]';
+    await page.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), sel);
+    await page.waitForFunction(s => document.querySelector(s + ' .tok'), sel, { timeout: 4000 });
+    const read = () => page.evaluate(s => { const e = document.querySelector(s); return [!!e.querySelector('.caret'), e.textContent.trim()]; }, sel);
+    const mid = await read();
+    await page.waitForTimeout(2500);
+    const end = await read();
+    await ctx.close();
+    assert(n === 12, `${n} textes animés au lieu de 12`);
+    assert(mid[0], 'pas de curseur pendant l\'écriture');
+    assert(mid[1].length < I18N.fr['svc.1.d'].length, 'le texte était déjà complet (pas d\'effet)');
+    assert(!end[0], 'le curseur reste affiché');
+    assert(end[1] === I18N.fr['svc.1.d'], 'texte final différent');
+  });
   await test('le haut de page commence à écrire tout de suite (< 1 s) et finit en moins de 3 s', async () => {
     const { ctx, page } = await openPage(browser, URL);
     const t0 = Date.now();

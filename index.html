@@ -111,11 +111,12 @@
   .under p{font-size:22px;line-height:1.45;max-width:34em}
   .actions{display:flex;gap:12px;flex-wrap:wrap}
 
-  /* one place where text is typed: the hero line */
+  /* text written like a chat answer, as it scrolls into view */
   [data-stream]{min-height:1.5em}
-  .tok{opacity:0;animation:tok .2s ease-out forwards}
-  @keyframes tok{to{opacity:1}}
-  .caret{display:inline-block;width:2px;height:1em;background:var(--link);vertical-align:-.12em;margin-left:2px}
+  .tok{opacity:0;filter:blur(3px);animation:tok .28s ease-out forwards}
+  @keyframes tok{to{opacity:1;filter:blur(0)}}
+  .caret{display:inline-block;width:.5em;height:1em;background:var(--link);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
 
   /* sections */
   section{padding-block:112px}
@@ -319,11 +320,11 @@
   <div class="wrap">
     <h2 data-i18n="svc.title">Ce que nous faisons</h2>
     <div class="services">
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.1.t">Sites web</h3><span class="o" aria-hidden="true" data-i18n="svc.1.o">Websites</span></div><p data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.2.t">Applications</h3><span class="o" aria-hidden="true" data-i18n="svc.2.o">Applicaties</span></div><p data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.3.t">Support IT</h3><span class="o" aria-hidden="true" data-i18n="svc.3.o">IT-support</span></div><p data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><span class="o" aria-hidden="true" data-i18n="svc.4.o">Advies &amp; automatisering</span></div><p data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.5.t">Intégration de l'IA</h3><span class="o" aria-hidden="true" data-i18n="svc.5.o">AI-integratie</span></div><p data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents, directement dans les outils que vous utilisez déjà.</p></article>
+      <article class="svc"><div class="plate"><h3 data-i18n="svc.1.t">Sites web</h3><span class="o" aria-hidden="true" data-i18n="svc.1.o">Websites</span></div><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
+      <article class="svc"><div class="plate"><h3 data-i18n="svc.2.t">Applications</h3><span class="o" aria-hidden="true" data-i18n="svc.2.o">Applicaties</span></div><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
+      <article class="svc"><div class="plate"><h3 data-i18n="svc.3.t">Support IT</h3><span class="o" aria-hidden="true" data-i18n="svc.3.o">IT-support</span></div><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
+      <article class="svc"><div class="plate"><h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><span class="o" aria-hidden="true" data-i18n="svc.4.o">Advies &amp; automatisering</span></div><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
+      <article class="svc"><div class="plate"><h3 data-i18n="svc.5.t">Intégration de l'IA</h3><span class="o" aria-hidden="true" data-i18n="svc.5.o">AI-integratie</span></div><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents, directement dans les outils que vous utilisez déjà.</p></article>
     </div>
   </div>
 </section>
@@ -332,10 +333,10 @@
   <div class="wrap">
     <h2 data-i18n="m.title">Comment nous travaillons</h2>
     <ol class="steps">
-      <li class="step"><span class="num" aria-hidden="true">1</span><h3 data-i18n="m.1.t">Écoute</h3><p data-i18n="m.1.d">Vous nous expliquez vos objectifs, vos contraintes et à qui vous vous adressez.</p></li>
-      <li class="step"><span class="num" aria-hidden="true">2</span><h3 data-i18n="m.2.t">Design</h3><p data-i18n="m.2.d">Nous dessinons les maquettes et les validons avec vous avant d'écrire du code.</p></li>
-      <li class="step"><span class="num" aria-hidden="true">3</span><h3 data-i18n="m.3.t">Développement</h3><p data-i18n="m.3.d">Nous développons à partir des maquettes validées, puis nous testons.</p></li>
-      <li class="step"><span class="num" aria-hidden="true">4</span><h3 data-i18n="m.4.t">Lancement</h3><p data-i18n="m.4.d">Nous mettons en ligne, formons votre équipe et assurons le suivi.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">1</span><h3 data-i18n="m.1.t">Écoute</h3><p data-stream data-i18n="m.1.d">Vous nous expliquez vos objectifs, vos contraintes et à qui vous vous adressez.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">2</span><h3 data-i18n="m.2.t">Design</h3><p data-stream data-i18n="m.2.d">Nous dessinons les maquettes et les validons avec vous avant d'écrire du code.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">3</span><h3 data-i18n="m.3.t">Développement</h3><p data-stream data-i18n="m.3.d">Nous développons à partir des maquettes validées, puis nous testons.</p></li>
+      <li class="step"><span class="num" aria-hidden="true">4</span><h3 data-i18n="m.4.t">Lancement</h3><p data-stream data-i18n="m.4.d">Nous mettons en ligne, formons votre équipe et assurons le suivi.</p></li>
     </ol>
   </div>
 </section>
@@ -344,7 +345,7 @@
   <div class="wrap split">
     <h2 data-i18n="a.title">Une agence indépendante, basée à Bruxelles</h2>
     <div>
-      <p class="lead" data-i18n="a.lead">Depuis 2021, Idiz Tech travaille avec des indépendants, des PME, de grandes entreprises et des institutions publiques. Du devis à la maintenance, vous gardez le même interlocuteur.</p>
+      <p class="lead" data-stream data-i18n="a.lead">Depuis 2021, Idiz Tech travaille avec des indépendants, des PME, de grandes entreprises et des institutions publiques. Du devis à la maintenance, vous gardez le même interlocuteur.</p>
       <dl class="facts">
         <div><dt data-i18n="a.f1.t">Fondée en</dt><dd data-i18n="a.f1.d">2021, à Bruxelles</dd></div>
         <div><dt data-i18n="a.f2.t">Langues de travail</dt><dd data-i18n="a.f2.d">Français, néerlandais, anglais</dd></div>
@@ -371,7 +372,7 @@
   <div class="wrap split">
     <div>
       <h2 data-i18n="c.title">Parlons de votre projet</h2>
-      <p class="lead" data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
+      <p class="lead" data-stream data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
       <div class="actions">
         <a class="btn solid" id="mail-link" href="mailto:info@idiztech.be">info@idiztech.be</a>
         <a class="btn" id="tel-link" href="tel:+32484958344" aria-label="Appeler le +32 484 95 83 44"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+32 484 95 83 44</a>
@@ -652,7 +653,7 @@
 
   applyLang(lang);
 
-  /* ---------- the hero line is typed once ---------- */
+  /* ---------- AI-style text streaming ---------- */
   if (reduce) return;
   const stream = el => {
     const sid = el._sid = (el._sid || 0) + 1;
