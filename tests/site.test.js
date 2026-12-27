@@ -59,7 +59,7 @@ async function openPage(browser, url, opts = {}) {
 async function showAll(page) {
   const { width } = page.viewportSize();
   await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
-  await page.waitForFunction(() => [...document.querySelectorAll('[data-stream]')].every(el => el._state === 'done' && !el.querySelector('.caret')), null, { timeout: 30000 })
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-stream]')].every(el => el.closest('details:not([open]) > p') || el._state === 'done' && !el.querySelector('.caret')), null, { timeout: 30000 })
     .catch(() => { throw new Error('certains textes ne finissent jamais de s\'écrire'); });
 }
 function lum(rgb) {
@@ -96,7 +96,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
       await showAll(page);
       const r = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
-        const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => e.style.opacity === '0' || !e.textContent.trim()).length;
+        const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => !e.closest('details:not([open]) > p') && (e.style.opacity === '0' || !e.textContent.trim())).length;
         // elements sticking out of the viewport (the closed mobile menu is clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
           if (e.closest('.mnav')) return false;
@@ -306,7 +306,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     await page.waitForTimeout(2500);
     const end = await read();
     await ctx.close();
-    assert(n === 13, `${n} textes animés au lieu de 13`);
+    assert(n === 23, `${n} textes animés au lieu de 23`);
     assert(mid[0], 'pas de curseur pendant l\'écriture');
     assert(mid[1].length < I18N.fr['svc.1.d'].length, 'le texte était déjà complet (pas d\'effet)');
     assert(!end[0], 'le curseur reste affiché');
@@ -415,6 +415,22 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     assert(n === 5, `${n} questions`);
     assert(open && visible, 'la réponse ne s\'affiche pas');
     assert(closed, 'la question ne se referme pas');
+  });
+
+  await test('FAQ : la question s\'écrit, la réponse se génère à l\'ouverture, et recommence à chaque réouverture', async () => {
+    const { ctx, page } = await openPage(browser, URL);
+    const q = '[data-i18n="faq.1.q"]', a = '[data-i18n="faq.1.a"]';
+    const state = (s, v) => page.waitForFunction(([s, v]) => document.querySelector(s)._state === v, [s, v], { timeout: 10000 });
+    await page.evaluate(() => document.querySelector('.faq').scrollIntoView({ block: 'center' }));
+    await state(q, 'streaming'); await state(q, 'done');
+    for (let k = 0; k < 2; k++) {
+      await page.click('#faq summary');
+      await page.waitForSelector(a + ' .tok'); await state(a, 'done'); await page.waitForTimeout(500);
+      const txt = await page.textContent(a);
+      assert(txt === I18N.fr['faq.1.a'], 'réponse finale : ' + txt);
+      await page.click('#faq summary'); await state(a, 'pending');
+    }
+    await ctx.close();
   });
 
   /* 11. Legal pages */

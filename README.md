@@ -8,7 +8,7 @@ Site vitrine statique de [Idiz Tech](https://www.idiztech.be) : inspiré des pla
 |---|---|
 | `index.html` | Tout le site (HTML, CSS, JS, traductions) |
 | `logos/` | Logo Idiz Tech et logos clients |
-| `tests/site.test.js` | Agent de test (Playwright, 65 vérifications) |
+| `tests/site.test.js` | Agent de test (Playwright, 66 vérifications) |
 | `build-artifact.py` | Génère une version autonome avec les logos intégrés |
 
 Seuls `index.html` et `logos/` sont nécessaires en ligne.
