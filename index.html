@@ -95,20 +95,28 @@
   .plate{position:relative;display:block;background:linear-gradient(170deg,var(--plate-hi),var(--plate) 45%,var(--plate-lo));color:var(--on-plate);border-radius:6px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 1px rgba(0,0,0,.25);font-family:var(--sign);font-weight:700;text-transform:uppercase}
   .plate::before{content:"";position:absolute;inset:6px;border:2px solid var(--on-plate);border-radius:3px;pointer-events:none}
   .plate .o{display:block;color:var(--on-plate-2);font-weight:600}
-  .plate.big{border-radius:12px;padding:72px 80px 64px}
+  .plate.big{border-radius:12px;padding:56px 72px 48px}
   .plate.big::before{inset:14px;border-width:4px;border-radius:6px}
   .screw{position:absolute;width:16px;height:16px;border-radius:50%;background:linear-gradient(45deg,transparent 44%,rgba(21,26,40,.7) 44% 56%,transparent 56%),linear-gradient(160deg,#f2f4f6,#9aa2b0);box-shadow:0 1px 2px rgba(0,0,0,.5)}
   .screw:nth-of-type(1){top:30px;left:30px}.screw:nth-of-type(2){top:30px;right:30px;transform:rotate(35deg)}
   .screw:nth-of-type(3){bottom:30px;left:30px;transform:rotate(80deg)}.screw:nth-of-type(4){bottom:30px;right:30px;transform:rotate(-20deg)}
 
   /* hero */
-  .hero{padding:128px 0 64px;border-bottom:1px solid var(--line)}
-  .hero .town{display:block;font:600 20px/1 var(--sign);margin-bottom:24px}
-  h1{font:700 clamp(36px,6.3vw,90px)/.98 var(--sign);letter-spacing:-.005em;text-wrap:balance}
-  .hero .plate .o{font-size:clamp(20px,2.7vw,38px);line-height:1.1;margin-top:28px;text-wrap:balance}
-  .intro{padding-block:40px;border-bottom:1px solid var(--line)}
+  .hero{padding:112px 0 48px;border-bottom:1px solid var(--line)}
+  .hero .town{display:block;font:600 20px/1 var(--sign);margin-bottom:20px}
+  h1{font:700 clamp(36px,5.6vw,78px)/.98 var(--sign);letter-spacing:-.005em;text-wrap:balance}
+  .hero .plate .o{font-size:clamp(20px,2.4vw,32px);line-height:1.1;margin-top:20px;text-wrap:balance}
+  .intro{padding-block:32px 40px;border-bottom:1px solid var(--line)}
   .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:center}
-  .under p{font-size:22px;line-height:1.45;max-width:34em}
+  .chat{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;max-width:760px;width:100%}
+  .chat .who{display:block;font-size:15px;line-height:1.3;color:var(--mute);margin-bottom:4px}
+  .chat .q{display:flex;flex-direction:column;align-items:flex-end}
+  .chat .q p{background:var(--accent);color:var(--on-accent);border-radius:12px 12px 4px 12px;padding:10px 16px;font-size:18px;line-height:1.45;max-width:90%}
+  .chat .q .caret{background:currentColor}
+  .chat .a{display:flex;gap:12px;margin-top:16px}
+  .chat .a>div{min-width:0;flex:1}
+  .chat .a img{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  .chat .a p{font-size:20px;line-height:1.5}
   .actions{display:flex;gap:12px;flex-wrap:wrap}
 
   /* text written like a chat answer, as it scrolls into view */
@@ -205,13 +213,16 @@
   @media (max-width:860px){
     section{padding-block:72px}
     .hero{padding:104px 0 40px}
-    .intro{padding-block:32px}
+    .intro{padding-block:24px 32px}
+    .chat{padding:20px}
+    .chat .q p{font-size:17px}
+    .chat .a p{font-size:18px}
     .plate.big{padding:48px 32px 44px}
     .plate.big::before{inset:8px;border-width:3px}
     .screw{width:12px;height:12px}
     .screw:nth-of-type(1){top:18px;left:18px}.screw:nth-of-type(2){top:18px;right:18px}
     .screw:nth-of-type(3){bottom:18px;left:18px}.screw:nth-of-type(4){bottom:18px;right:18px}
-    .under p,.about .lead,.contact .lead{font-size:20px}
+    .about .lead,.contact .lead{font-size:20px}
     .clients{padding-block:56px}
     .logos{grid-template-columns:1fr 1fr;gap:24px 32px}
     .logos img{height:36px}.logos .lg-commission-europeenne{height:64px}.logos .lg-spf-finances{height:48px}.logos .lg-bedigit{height:28px}.logos .lg-inetum{height:20px}.logos .lg-smals{height:40px}
@@ -295,7 +306,10 @@
 
 <div class="intro">
   <div class="wrap under">
-      <p data-stream data-delay="150" data-i18n="hero.a">Une équipe compacte, basée à Forest. Nous concevons, développons et mettons en ligne, puis nous restons votre interlocuteur.</p>
+    <div class="chat">
+      <div class="q"><span class="who" data-i18n="hero.you">Vous</span><p data-stream="type" data-delay="150" data-i18n="hero.q">Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?</p></div>
+      <div class="a"><img src="logos/idiz-tech.png" alt="" width="36" height="36"><div><span class="who">Idiz Tech</span><p data-stream data-delay="1200" data-i18n="hero.a">Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.</p></div></div>
+    </div>
       <div class="actions"><a href="#contact" class="btn solid" data-i18n="nav.cta">Démarrer un projet</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
   </div>
 </div>
@@ -406,7 +420,9 @@
       "nav.about": "À propos",
       "nav.cta": "Démarrer un projet",
       "hero.title": "Sites web, applications et IA pour les entreprises de Bruxelles",
-      "hero.a": "Une équipe compacte, basée à Forest. Nous concevons, développons et mettons en ligne, puis nous restons votre interlocuteur.",
+      "hero.a": "Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.",
+      "hero.q": "Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?",
+      "hero.you": "Vous",
       "svc.title": "Ce que nous faisons",
       "svc.1.t": "Sites web",
       "svc.1.d": "Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.",
@@ -473,7 +489,9 @@
       "nav.about": "Over ons",
       "nav.cta": "Start een project",
       "hero.title": "Websites, applicaties en AI voor Brusselse bedrijven",
-      "hero.a": "Een compact team, gevestigd in Vorst. Wij ontwerpen, ontwikkelen en zetten online, en blijven daarna uw aanspreekpunt.",
+      "hero.a": "Wij ontwerpen websites, applicaties, IT- en AI-oplossingen op maat, en blijven uw aanspreekpunt na de lancering.",
+      "hero.q": "Wat kan Idiz Tech voor mijn bedrijf doen?",
+      "hero.you": "U",
       "svc.title": "Wat wij doen",
       "svc.1.t": "Websites",
       "svc.1.d": "Bedrijfswebsites en webshops op maat: snel, mobielvriendelijk en geoptimaliseerd voor zoekmachines.",
@@ -540,7 +558,9 @@
       "nav.about": "About",
       "nav.cta": "Start a project",
       "hero.title": "Websites, apps and AI for Brussels businesses",
-      "hero.a": "A compact team based in Forest. We design, build and launch, then stay your point of contact.",
+      "hero.a": "We design websites, applications and custom IT and AI solutions, and stay your point of contact after launch.",
+      "hero.q": "What can Idiz Tech do for my business?",
+      "hero.you": "You",
       "svc.title": "What we do",
       "svc.1.t": "Websites",
       "svc.1.d": "Custom showcase and e-commerce sites: fast, responsive and optimised for search engines.",
@@ -619,7 +639,7 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const txt = d[el.dataset.i18n];
       if (el.hasAttribute('data-stream') && el._state && el._state !== 'pending') {
-        el._sid = (el._sid || 0) + 1; el.style.minHeight = ''; el._state = 'done';
+        el._sid = (el._sid || 0) + 1; el.style.minHeight = el.style.minWidth = ''; el._state = 'done';
       }
       el.textContent = txt;
     });
@@ -656,19 +676,21 @@
   /* ---------- AI-style text streaming ---------- */
   if (reduce) return;
   const stream = el => {
-    const sid = el._sid = (el._sid || 0) + 1;
+    const sid = el._sid = (el._sid || 0) + 1, typed = el.dataset.stream === 'type';
     el._state = 'streaming';
-    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    const text = I18N[lang][el.dataset.i18n];
+    // keep the final size while writing, so nothing jumps
     el.style.minHeight = el.offsetHeight + 'px';
+    if (typed) el.style.minWidth = el.offsetWidth + 'px';
     el.textContent = '';
     const caret = document.createElement('span'); caret.className = 'caret';
     el.appendChild(caret);
-    el.style.visibility = '';
-    // group words into chunks of 1 to 3
-    const words = text.split(' '), chunks = [];
-    for (let i = 0; i < words.length;) {
-      const n = Math.min(words.length - i, 1 + Math.floor(Math.random() * 3));
-      chunks.push(words.slice(i, i + n).join(' ') + (i + n < words.length ? ' ' : ''));
+    el.style.opacity = '';
+    // the question is typed two letters at a time; answers arrive in groups of 1 to 3 words
+    const chunks = typed ? text.match(/[\s\S]{1,2}/g) : [];
+    if (!typed) for (let w = text.split(' '), i = 0; i < w.length;) {
+      const n = Math.min(w.length - i, 1 + Math.floor(Math.random() * 3));
+      chunks.push(w.slice(i, i + n).join(' ') + (i + n < w.length ? ' ' : ''));
       i += n;
     }
     let i = 0;
@@ -676,20 +698,28 @@
       if (el._sid !== sid) return;
       if (i >= chunks.length) {
         el._state = 'done';
-        setTimeout(() => { if (el._sid === sid) { caret.remove(); el.style.minHeight = ''; } }, 350);
+        setTimeout(() => { if (el._sid === sid) { el.textContent = text; el.style.minHeight = el.style.minWidth = ''; } }, 350);
         return;
       }
+      if (typed) { caret.before(chunks[i++]); return setTimeout(next, 30); }
       const s = document.createElement('span'); s.className = 'tok'; s.textContent = chunks[i++];
-      el.insertBefore(s, caret);
+      caret.before(s);
       const last = chunks[i - 1].trim();
       setTimeout(next, /[.!?]$/.test(last) ? 170 + Math.random() * 80 : /[,:;]$/.test(last) ? 90 : 40 + Math.random() * 30);
     };
     setTimeout(next, +(el.dataset.delay || 120));
   };
-  const sio = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { sio.unobserve(e.target); stream(e.target); }
-  }), {threshold:.4});
-  document.querySelectorAll('[data-stream]').forEach(el => { el._state = 'pending'; el.style.visibility = 'hidden'; sio.observe(el); });
+  // off screen: back to full, transparent text, ready to be written again
+  const rearm = el => {
+    el._sid = (el._sid || 0) + 1; el._state = 'pending';
+    el.textContent = I18N[lang][el.dataset.i18n];
+    el.style.minHeight = el.style.minWidth = ''; el.style.opacity = '0';
+  };
+  const sio = new IntersectionObserver(es => es.forEach(({target: el, isIntersecting, intersectionRatio: r}) => {
+    if (!isIntersecting) { if (el._state !== 'pending') rearm(el); }
+    else if (r >= .4 && el._state === 'pending') stream(el);
+  }), {threshold:[0, .4]});
+  document.querySelectorAll('[data-stream]').forEach(el => { rearm(el); sio.observe(el); });
 })();
 </script>
 </body>

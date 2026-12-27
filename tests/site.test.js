@@ -55,14 +55,12 @@ async function openPage(browser, url, opts = {}) {
   await page.goto(url, { waitUntil: 'load' });
   return { ctx, page, problems };
 }
-// scroll the whole page slowly so every observer fires, then wait for streams to finish
-async function scrollThrough(page) {
-  const h = await page.evaluate(() => document.documentElement.scrollHeight);
-  const vh = page.viewportSize().height;
-  for (let y = 0; y <= h; y += Math.round(vh * 0.4)) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(120); }
-  await page.waitForFunction(() => [...document.querySelectorAll('[data-stream]')].every(el => el._state === 'done' || el._state === undefined), null, { timeout: 30000 })
+// texts replay whenever they come back on screen, so show the whole page at once and wait for all of them
+async function showAll(page) {
+  const { width } = page.viewportSize();
+  await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-stream]')].every(el => el._state === 'done' && !el.querySelector('.caret')), null, { timeout: 30000 })
     .catch(() => { throw new Error('certains textes ne finissent jamais de s\'écrire'); });
-  await page.waitForTimeout(1200); // caret removal + reveal transitions
 }
 function lum(rgb) {
   const [r, g, b] = rgb.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
@@ -95,10 +93,10 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   for (const w of WIDTHS) {
     await test(`largeur ${w}px : aucune erreur, aucun débordement horizontal, tout s'affiche`, async () => {
       const { ctx, page, problems } = await openPage(browser, URL, { viewport: { width: w, height: w < 800 ? 844 : 900 } });
-      await scrollThrough(page);
+      await showAll(page);
       const r = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
-        const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => e.style.visibility === 'hidden' || !e.textContent.trim()).length;
+        const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => e.style.opacity === '0' || !e.textContent.trim()).length;
         // elements sticking out of the viewport (the closed mobile menu is clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
           if (e.closest('.mnav')) return false;
@@ -141,7 +139,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     await test(`langue ${l.toUpperCase()} : toute la page bascule et reste après rechargement`, async () => {
       const { ctx, page, problems } = await openPage(browser, URL);
       await page.click(`.langs [data-lang="${l}"]`);
-      await scrollThrough(page);
+      await showAll(page);
       const r = await page.evaluate(l => ({
         lang: document.documentElement.lang, title: document.title,
         pressed: document.querySelector(`.langs [data-lang="${l}"]`).getAttribute('aria-pressed'),
@@ -308,22 +306,36 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     await page.waitForTimeout(2500);
     const end = await read();
     await ctx.close();
-    assert(n === 12, `${n} textes animés au lieu de 12`);
+    assert(n === 13, `${n} textes animés au lieu de 13`);
     assert(mid[0], 'pas de curseur pendant l\'écriture');
     assert(mid[1].length < I18N.fr['svc.1.d'].length, 'le texte était déjà complet (pas d\'effet)');
     assert(!end[0], 'le curseur reste affiché');
     assert(end[1] === I18N.fr['svc.1.d'], 'texte final différent');
   });
-  await test('le haut de page commence à écrire tout de suite (< 1 s) et finit en moins de 3 s', async () => {
+  await test('accueil : la question s\'écrit d\'abord (< 1 s), puis la réponse est générée, le tout en moins de 5 s', async () => {
     const { ctx, page } = await openPage(browser, URL);
     const t0 = Date.now();
-    await page.waitForFunction(() => document.querySelector('[data-i18n="hero.a"] .tok'), null, { timeout: 3000 });
+    await page.waitForFunction(() => { const e = document.querySelector('[data-i18n="hero.q"]'); return e._state === 'streaming' && e.textContent; }, null, { timeout: 3000 });
     const start = Date.now() - t0;
-    await page.waitForFunction(t => { const e = document.querySelector('[data-i18n="hero.a"]'); return !e.querySelector('.caret') && e.textContent.trim() === t; }, I18N.fr['hero.a'], { timeout: 6000 });
+    const early = await page.evaluate(() => document.querySelectorAll('[data-i18n="hero.a"] .tok').length);
+    await page.waitForFunction(() => document.querySelector('[data-i18n="hero.a"] .tok'), null, { timeout: 4000 });
+    const q = await page.textContent('[data-i18n="hero.q"]');
+    await page.waitForFunction(t => { const e = document.querySelector('[data-i18n="hero.a"]'); return !e.querySelector('.caret') && e.textContent === t; }, I18N.fr['hero.a'], { timeout: 8000 });
     const total = Date.now() - t0;
     await ctx.close();
     assert(start < 1000, `démarre trop tard : ${start} ms`);
-    assert(total < 3000, `trop lent : ${total} ms`);
+    assert(!early, 'la réponse commence avant la question');
+    assert(q === I18N.fr['hero.q'], 'question incomplète quand la réponse commence : ' + q);
+    assert(total < 5000, `trop lent : ${total} ms`);
+  });
+  await test('quand on revient sur un texte, il se génère à nouveau (accueil et sections)', async () => {
+    const { ctx, page } = await openPage(browser, URL);
+    const go = s => page.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), s);
+    const state = (s, v) => page.waitForFunction(([s, v]) => document.querySelector(s)._state === v, [s, v], { timeout: 8000 });
+    for (const s of ['[data-i18n="hero.q"]', '[data-i18n="hero.a"]', '[data-i18n="m.1.d"]']) {
+      for (let k = 0; k < 2; k++) { await go(s); await state(s, 'streaming'); await state(s, 'done'); await go('footer'); await state(s, 'pending'); }
+    }
+    await ctx.close();
   });
   await test('chaque plaque de service porte aussi le nom dans une autre langue', async () => {
     const { ctx, page } = await openPage(browser, URL);
@@ -335,7 +347,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     const { ctx, page } = await openPage(browser, URL, { reducedMotion: 'reduce' });
     await page.waitForTimeout(300);
     const r = await page.evaluate(() => ({
-      hidden: [...document.querySelectorAll('[data-stream]')].filter(e => e.style.visibility === 'hidden' || !e.textContent.trim()).length,
+      hidden: [...document.querySelectorAll('[data-stream]')].filter(e => e.style.opacity === '0' || !e.textContent.trim()).length,
       toks: document.querySelectorAll('.tok').length,
     }));
     await ctx.close();
