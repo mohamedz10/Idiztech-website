@@ -97,9 +97,9 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
       const r = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
         const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => !e.closest('details:not([open]) > p') && (e.style.opacity === '0' || !e.textContent.trim())).length;
-        // elements sticking out of the viewport (the closed mobile menu is clipped on purpose)
+        // elements sticking out of the viewport (the marquee and the closed mobile menu are clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
-          if (e.closest('.mnav')) return false;
+          if (e.closest('.logos-mq') || e.closest('.mnav')) return false;
           const b = e.getBoundingClientRect(); return b.width && (b.right > cw + 1 || b.left < -1);
         }).map(e => e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).split(' ')[0] : '')).slice(0, 5);
         const carets = document.querySelectorAll('.caret').length;
@@ -199,7 +199,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   }
   await test('en mode clair, les logos clients passent en sombre', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    const f = await page.evaluate(() => getComputedStyle(document.querySelector('.logos img')).filter);
+    const f = await page.evaluate(() => getComputedStyle(document.querySelector('.logos-mq img')).filter);
     await ctx.close();
     assert(/invert\(1\)/.test(f), 'filtre = ' + f);
   });
@@ -266,24 +266,28 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 6. Client logos */
   console.log('\nLogos clients');
-  for (const w of [320, 390, 1440]) {
-    await test(`${w}px : les 8 logos se chargent, sont tous visibles, sans chevauchement ni déformation`, async () => {
+  for (const w of [390, 1440]) {
+    await test(`${w}px : les 16 logos se chargent, ne se chevauchent pas et défilent`, async () => {
       const { ctx, page, problems } = await openPage(browser, URL, { viewport: { width: w, height: 900 } });
+      await page.evaluate(() => document.querySelector('#clients').scrollIntoView());
+      await page.waitForTimeout(800);
       const r = await page.evaluate(() => {
-        const imgs = [...document.querySelectorAll('.logos img')], rects = imgs.map(i => i.getBoundingClientRect());
-        const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-        return { n: imgs.length,
-          broken: imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
-          overlaps: rects.filter((a, k) => rects.some((b, j) => j > k && hit(a, b))).length,
-          off: rects.filter(b => b.left < 0 || b.right > innerWidth).length,
-          squished: imgs.filter((i, k) => getComputedStyle(i).objectFit !== 'contain' && Math.abs(rects[k].width / rects[k].height - i.naturalWidth / i.naturalHeight) > 0.05).length };
+        const imgs = [...document.querySelectorAll('.logos-mq img')];
+        const broken = imgs.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
+        const rects = [...document.querySelectorAll('.logos-mq .grp')[0].querySelectorAll('img')].map(i => i.getBoundingClientRect());
+        const overlaps = rects.slice(1).filter((b, k) => b.left - rects[k].right < 40).length;
+        const squished = imgs.filter(i => Math.abs(i.getBoundingClientRect().width / i.getBoundingClientRect().height - i.naturalWidth / i.naturalHeight) > 0.05).length;
+        return { n: imgs.length, broken, overlaps, squished, x: document.querySelector('.logos-mq .track').getBoundingClientRect().left };
       });
+      await page.waitForTimeout(1000);
+      const x2 = await page.evaluate(() => document.querySelector('.logos-mq .track').getBoundingClientRect().left);
       await ctx.close();
       assert(!problems.length, problems.join('\n'));
-      assert(r.n === 8, `${r.n} logos au lieu de 8`);
+      assert(r.n === 16, `${r.n} logos au lieu de 16`);
       assert(!r.broken.length, 'logos cassés : ' + r.broken.join(', '));
-      assert(!r.overlaps && !r.off, `${r.overlaps} chevauchement(s), ${r.off} hors écran`);
+      assert(!r.overlaps, `${r.overlaps} logo(s) trop proches (< 40px)`);
       assert(!r.squished, `${r.squished} logo(s) déformés`);
+      assert(x2 < r.x, 'la bande de logos ne défile pas');
     });
   }
   await test('chaque logo a un texte alternatif (ou est marqué décoratif)', async () => {
@@ -336,12 +340,6 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
       for (let k = 0; k < 2; k++) { await go(s); await state(s, 'streaming'); await state(s, 'done'); await go('footer'); await state(s, 'pending'); }
     }
     await ctx.close();
-  });
-  await test('chaque plaque de service porte aussi le nom dans une autre langue', async () => {
-    const { ctx, page } = await openPage(browser, URL);
-    const v = await page.evaluate(() => [...document.querySelectorAll('.svc .plate')].map(p => [p.querySelector('h3').textContent, p.querySelector('.o').textContent]));
-    await ctx.close();
-    assert(v.length === 5 && v.every(([a, b]) => a && b && a !== b), JSON.stringify(v));
   });
   await test('« réduire les animations » : tout le texte est visible tout de suite', async () => {
     const { ctx, page } = await openPage(browser, URL, { reducedMotion: 'reduce' });

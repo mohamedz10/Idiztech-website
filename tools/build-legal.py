@@ -77,9 +77,9 @@ PRIVACY = {
 }
 
 CSS = """
-  :root{--bg:#f5f6f4;--fg:#151a28;--mute:#545b6b;--line:#d9dcdb;--soft:#eceeeb;--accent:#1740b0;--on-accent:#fff;color-scheme:light;
-    --serif:"Sofia Sans Condensed","Arial Narrow",sans-serif;--sans:"Sofia Sans",system-ui,-apple-system,sans-serif;--mono:"Sofia Sans",system-ui,sans-serif}
-  :root[data-theme="dark"]{--bg:#11141c;--fg:#eceef2;--mute:#a3a9b7;--line:#323846;--soft:#171b24;--accent:#a9bdf6;--on-accent:#11141c;color-scheme:dark}
+  :root{--bg:#ffffff;--fg:#111317;--mute:#575c66;--line:#dfe1e5;--soft:#f3f4f6;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light;
+    --serif:"Sofia Sans",system-ui,sans-serif;--sans:"Sofia Sans",system-ui,-apple-system,sans-serif;--mono:"Sofia Sans",system-ui,sans-serif}
+  :root[data-theme="dark"]{--bg:#101114;--fg:#eeeff1;--mute:#a4a8b0;--line:#2d3036;--soft:#191b1f;--accent:#a3b4f7;--on-accent:#101114;color-scheme:dark}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--fg);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
@@ -98,8 +98,8 @@ CSS = """
   main{padding-block:72px 96px}
   .eyebrow{font:400 14px/1.4 var(--sans);color:var(--mute)}
   .eyebrow time{font:400 15px/1 var(--sans);font-variant-numeric:tabular-nums}
-  h1{font:700 clamp(40px,6.4vw,64px)/1.04 var(--serif);letter-spacing:-.005em;margin:16px 0 48px;text-wrap:balance}
-  h2{font:700 26px/1.2 var(--serif);margin:40px 0 12px}
+  h1{font:600 clamp(34px,5vw,52px)/1.04 var(--serif);letter-spacing:-.02em;margin:16px 0 48px;text-wrap:balance}
+  h2{font:600 23px/1.2 var(--serif);margin:40px 0 12px}
   p,li{color:var(--mute);max-width:42em;overflow-wrap:break-word}
   p+p{margin-top:12px}
   ul{padding-left:20px;display:grid;gap:8px;margin-top:8px}
@@ -136,7 +136,7 @@ def page(fname, content, title_key):
 <link rel="icon" type="image/png" href="logos/idiz-tech.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>(function(){{try{{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
 <style>{CSS}</style>
 </head>

@@ -8,20 +8,18 @@
 <link rel="icon" type="image/png" href="/logos/idiz-tech.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-  :root{--bg:#f5f6f4;--fg:#151a28;--mute:#545b6b;--line:#d9dcdb;--soft:#eceeeb;--accent:#1740b0;--on-accent:#fff;color-scheme:light}
-  :root[data-theme="dark"]{--bg:#11141c;--fg:#eceef2;--mute:#a3a9b7;--line:#323846;--soft:#171b24;--accent:#a9bdf6;--on-accent:#11141c;color-scheme:dark}
+  :root{--bg:#ffffff;--fg:#111317;--mute:#575c66;--line:#dfe1e5;--soft:#f3f4f6;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
+  :root[data-theme="dark"]{--bg:#101114;--fg:#eeeff1;--mute:#a4a8b0;--line:#2d3036;--soft:#191b1f;--accent:#a3b4f7;--on-accent:#101114;color-scheme:dark}
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;
     background:var(--bg);color:var(--fg);font:400 17px/1.6 "Sofia Sans",system-ui,sans-serif;
     padding:40px max(24px,env(safe-area-inset-left,0px)) 40px max(24px,env(safe-area-inset-right,0px))}
   img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-  .plate{position:relative;background:linear-gradient(170deg,#1e49bd,#1740b0 45%,#12369a);color:#fff;border-radius:12px;padding:48px clamp(36px,7vw,72px) 44px;box-shadow:0 1px 1px rgba(21,26,40,.25),0 10px 20px -8px rgba(21,26,40,.38),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 1px rgba(0,0,0,.25);font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
-  .plate::before{content:"";position:absolute;inset:10px;border:3px solid #fff;border-radius:6px}
-  .code{font-weight:600;font-size:20px;line-height:1;margin-bottom:12px}
-  h1{font:700 clamp(36px,8vw,80px)/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-wrap:balance}
+  .code{font-weight:600;color:var(--mute)}
+  h1{font:600 clamp(36px,7vw,68px)/1.05 "Sofia Sans",system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
   p{color:var(--mute);max-width:32em}
   a.btn{display:inline-flex;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);align-items:center;height:44px;padding:0 20px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;margin-top:8px;transition:background-color .2s,color .2s}
   a.btn:hover{background:transparent;color:var(--accent)}
@@ -30,7 +28,8 @@
 </head>
 <body>
   <a href="/" aria-label="Idiz Tech"><img src="/logos/idiz-tech.png" alt="Idiz Tech" width="64" height="64"></a>
-  <div class="plate"><div class="code">404</div><h1 id="t">Page introuvable</h1></div>
+  <div class="code">404</div>
+  <h1 id="t">Page introuvable</h1>
   <p id="d">Cette page n'existe pas ou a été déplacée.</p>
   <a class="btn" id="b" href="/">Retour à l'accueil</a>
 <script>

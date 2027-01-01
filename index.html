@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="logos/idiz-tech.png">
 <link rel="apple-touch-icon" href="logos/idiz-tech.png">
 <link rel="canonical" href="https://www.idiztech.be/">
-<meta name="theme-color" content="#f5f6f4">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Idiz Tech">
 <meta property="og:title" content="Idiz Tech · Solutions digitales à Bruxelles">
@@ -24,31 +24,24 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Idiz Tech", "url": "https://www.idiztech.be/", "logo": "https://www.idiztech.be/logos/idiz-tech.png", "image": "https://www.idiztech.be/og-image.png", "description": "Sites web, applications, support IT et intégration de l'IA sur mesure pour les entreprises à Bruxelles.", "email": "info@idiztech.be", "telephone": "+32484958344", "vatID": "BE0772379227", "foundingDate": "2021", "address": {"@type": "PostalAddress", "streetAddress": "Rue des Anciens Étangs 40", "postalCode": "1190", "addressLocality": "Forest", "addressRegion": "Bruxelles", "addressCountry": "BE"}, "areaServed": {"@type": "Country", "name": "Belgium"}, "knowsLanguage": ["fr", "nl", "en"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>
   // apply saved theme before paint
   (function(){try{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <style>
-  /* Idiz Tech: a Brussels street plate. Blue enamel, white letters, two languages.
-     Moment: the enamel plate on the brick wall. Signature: every plate also says it in the other language.
-     The plate blue is the only accent. */
+  /* Idiz Tech: white page, black type, one blue.
+     One typeface. The life of the page is the conversation: questions typed, answers generated. */
   :root{
-    --bg:#f5f6f4; --fg:#151a28; --mute:#545b6b; --line:#d9dcdb; --raised:#ffffff;
-    --wall:#eceeeb; --mortar:#d8dbd7; --navbg:rgba(245,246,244,.94);
-    --plate:#1740b0; --plate-hi:#1e49bd; --plate-lo:#12369a; --on-plate:#ffffff; --on-plate-2:#cfdaf8;
-    --accent:#1740b0; --on-accent:#ffffff; --link:#1740b0;
-    --shadow:0 1px 1px rgba(21,26,40,.25),0 10px 20px -8px rgba(21,26,40,.38);
+    --bg:#ffffff; --fg:#111317; --mute:#575c66; --line:#dfe1e5; --soft:#f3f4f6;
+    --accent:#1d3fcf; --accent-press:#1733ab; --on-accent:#ffffff; --link:#1d3fcf;
     color-scheme:light;
     --sans:"Sofia Sans",system-ui,-apple-system,sans-serif;
-    --sign:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;
     --ease:cubic-bezier(.22,1,.36,1);
   }
   :root[data-theme="dark"]{
-    --bg:#11141c; --fg:#eceef2; --mute:#a3a9b7; --line:#323846; --raised:#191d27;
-    --wall:#171b24; --mortar:#222733; --navbg:rgba(17,20,28,.94);
-    --link:#a9bdf6;
-    --shadow:0 1px 1px rgba(0,0,0,.5),0 12px 24px -8px rgba(0,0,0,.7);
+    --bg:#101114; --fg:#eeeff1; --mute:#a4a8b0; --line:#2d3036; --soft:#191b1f;
+    --link:#a3b4f7;
     color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -82,33 +75,15 @@
   .btn:hover{background:var(--accent);color:var(--on-accent)}
   .btn:active{transform:scale(.98)}
   .btn.solid{background:var(--accent);color:var(--on-accent)}
-  .btn.solid:hover{background:var(--plate-lo)}
+  .btn.solid:hover{background:var(--accent-press)}
   .bar .btn{min-height:40px;padding:0 16px;font-size:16px}
 
-  /* the wall: painted brick, mortar lines drawn through a mask so it follows the theme */
-  .wall{position:relative;background:var(--wall);isolation:isolate}
-  .wall::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mortar);
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='64'%3E%3Cpath d='M0 1h112M0 33h112M1 0v32M57 32v32' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
-    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='64'%3E%3Cpath d='M0 1h112M0 33h112M1 0v32M57 32v32' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
-
-  /* the plate */
-  .plate{position:relative;display:block;background:linear-gradient(170deg,var(--plate-hi),var(--plate) 45%,var(--plate-lo));color:var(--on-plate);border-radius:6px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 1px rgba(0,0,0,.25);font-family:var(--sign);font-weight:700;text-transform:uppercase}
-  .plate::before{content:"";position:absolute;inset:6px;border:2px solid var(--on-plate);border-radius:3px;pointer-events:none}
-  .plate .o{display:block;color:var(--on-plate-2);font-weight:600}
-  .plate.big{border-radius:12px;padding:56px 72px 48px}
-  .plate.big::before{inset:14px;border-width:4px;border-radius:6px}
-  .screw{position:absolute;width:16px;height:16px;border-radius:50%;background:linear-gradient(45deg,transparent 44%,rgba(21,26,40,.7) 44% 56%,transparent 56%),linear-gradient(160deg,#f2f4f6,#9aa2b0);box-shadow:0 1px 2px rgba(0,0,0,.5)}
-  .screw:nth-of-type(1){top:30px;left:30px}.screw:nth-of-type(2){top:30px;right:30px;transform:rotate(35deg)}
-  .screw:nth-of-type(3){bottom:30px;left:30px;transform:rotate(80deg)}.screw:nth-of-type(4){bottom:30px;right:30px;transform:rotate(-20deg)}
-
-  /* hero */
-  .hero{padding:112px 0 48px;border-bottom:1px solid var(--line)}
-  .hero .town{display:block;font:600 20px/1 var(--sign);margin-bottom:20px}
-  h1{font:700 clamp(36px,5.6vw,78px)/.98 var(--sign);letter-spacing:-.005em;text-wrap:balance}
-  .hero .plate .o{font-size:clamp(20px,2.4vw,32px);line-height:1.1;margin-top:20px;text-wrap:balance}
-  .intro{padding-block:32px 40px;border-bottom:1px solid var(--line)}
-  .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:center}
-  .chat{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;max-width:760px;width:100%}
+  /* hero: headline on the left, the conversation on the right */
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:152px;padding-bottom:88px}
+  h1{font:600 clamp(40px,4.9vw,68px)/1.04 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .actions{margin-top:36px}
+  .chat{background:var(--soft);border-radius:12px;padding:28px;min-width:0}
   .chat .who{display:block;font-size:15px;line-height:1.3;color:var(--mute);margin-bottom:4px}
   .chat .q{display:flex;flex-direction:column;align-items:flex-end}
   .chat .q p{background:var(--accent);color:var(--on-accent);border-radius:12px 12px 4px 12px;padding:10px 16px;font-size:18px;line-height:1.45;max-width:90%}
@@ -128,31 +103,34 @@
 
   /* sections */
   section{padding-block:112px}
-  h2{font:700 clamp(36px,4.4vw,60px)/1 var(--sign);letter-spacing:-.005em;text-wrap:balance}
+  h2{font:600 clamp(32px,3.6vw,48px)/1.08 var(--sans);letter-spacing:-.02em;text-wrap:balance}
   h3{font-weight:600}
 
-  /* clients: every logo visible at once */
-  .clients{padding-block:72px;border-bottom:1px solid var(--line)}
-  .clients h2{font-size:28px}
-  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 48px;align-items:center;margin-top:40px;list-style:none}
-  .logos li{display:flex;align-items:center;height:72px}
-  .logos img{display:block;height:44px;width:auto;max-width:100%;object-fit:contain}
-  :root:not([data-theme="dark"]) .logos img{filter:invert(1) grayscale(1) contrast(1.2);mix-blend-mode:multiply}
-  .logos .lg-commission-europeenne{height:72px}.logos .lg-spf-finances{height:60px}.logos .lg-bedigit{height:36px}.logos .lg-inetum{height:26px}.logos .lg-smals{height:52px}
+  /* clients */
+  .clients{padding-block:56px;border-block:1px solid var(--line)}
+  .clients h2{font-size:20px;letter-spacing:0;line-height:1.3;margin-bottom:32px}
+  .logos-mq{overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .logos-mq .track{display:inline-flex;animation:mq 60s linear infinite}
+  .logos-mq:hover .track{animation-play-state:paused}
+  .logos-mq .grp{display:inline-flex;flex:none;align-items:center;gap:128px;padding-right:128px}
+  .logos-mq img{display:block;flex:none;max-width:none;height:48px;width:auto;opacity:.75;transition:opacity .15s}
+  .logos-mq img:hover{opacity:1}
+  :root:not([data-theme="dark"]) .logos-mq img{filter:invert(1) grayscale(1) contrast(1.2);opacity:.8;mix-blend-mode:multiply}
+  /* optical sizes: each mark sized to read at the same weight */
+  .logos-mq .lg-commission-europeenne{height:84px}.logos-mq .lg-spf-finances{height:64px}.logos-mq .lg-bedigit{height:40px}.logos-mq .lg-inetum{height:28px}.logos-mq .lg-smals{height:56px}
+  @keyframes mq{to{transform:translateX(-50%)}}
 
-  /* services: one plate each */
-  .services{margin-top:56px}
-  .svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:center;padding:20px 0;scroll-margin-top:88px}
-  .svc .plate{padding:22px 28px 20px}
-  .svc h3{font:700 clamp(28px,3vw,40px)/1 var(--sign)}
-  .svc .o{font-size:18px;line-height:1.2;margin-top:6px}
-  .svc p{color:var(--mute);max-width:32em}
+  /* services: an index, one line each */
+  .services{margin-top:48px;border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 64px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+  .svc h3{font-size:clamp(24px,2.3vw,30px);line-height:1.2;letter-spacing:-.01em}
+  .svc p{color:var(--mute);max-width:34em}
 
-  /* method: house numbers, because these four do come in order */
+  /* method */
   .method{border-top:1px solid var(--line)}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 32px;margin-top:56px;list-style:none}
-  .num{display:grid;place-items:center;width:64px;height:56px;font:700 32px/1 var(--sign);color:var(--plate);background:#fdfdfb;border-radius:6px;box-shadow:var(--shadow),inset 0 0 0 4px #fdfdfb,inset 0 0 0 6px var(--plate)}
-  .step h3{font-size:21px;line-height:1.3;margin:24px 0 8px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 32px;margin-top:48px;list-style:none}
+  .num{font-size:20px;line-height:1.3;font-weight:600;color:var(--link);font-variant-numeric:tabular-nums}
+  .step h3{font-size:21px;line-height:1.3;margin:8px 0}
   .step p{color:var(--mute)}
 
   /* about */
@@ -178,17 +156,12 @@
   .faq details[open] .pm::after{transform:rotate(0)}
   .faq details p{color:var(--mute);padding:0 40px 24px 0}
 
-  /* contact: the real address, on its plate */
-  .contact{border-top:1px solid var(--line)}
-  .contact .split{align-items:center}
-  .contact h2{font-size:clamp(44px,6vw,80px)}
+  /* contact */
+  .contact{background:var(--soft)}
+  .contact .split{align-items:end}
+  .contact h2{font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-.03em}
   .contact .lead{font-size:22px;line-height:1.45;margin:24px 0 32px;max-width:26em}
-  .contact{padding-block:0}
-  .contact .split>div{padding-block:112px}
-  .address{align-self:stretch;padding:64px 0 64px 64px;margin-right:calc(max(50vw - 600px,24px)*-1);padding-right:max(50vw - 600px,24px);display:flex;align-items:center;gap:20px;font-style:normal}
-  .address .plate{flex:1;min-width:0;padding:32px 36px 28px;font-size:clamp(26px,2.9vw,38px);line-height:1}
-  .address .plate .o{font-size:18px;margin-top:10px}
-  .address .num{flex:none;width:88px;height:76px;font-size:44px}
+  .contact address{font-style:normal;color:var(--mute);justify-self:end}
 
   footer{padding-block:32px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap}
@@ -202,51 +175,40 @@
     .mnav{display:block;visibility:hidden;overflow:hidden;max-height:0;transition:max-height .3s var(--ease),visibility .3s}
     nav.open .mnav{max-height:440px;visibility:visible}
     .mnav ul{list-style:none;padding:8px 0 28px}
-    .mnav li a:not(.btn){display:block;font:700 30px/1.2 var(--sign);padding:8px 0}
+    .mnav li a:not(.btn){display:block;font:600 28px/1.25 var(--sans);padding:8px 0}
     .mnav .btn{margin-top:16px}
     .menu-btn .x{display:none}
     nav.open .menu-btn .x{display:block}
     nav.open .menu-btn .burger{display:none}
-    .under{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:128px}
     .steps{grid-template-columns:1fr 1fr}
   }
   @media (max-width:860px){
     section{padding-block:72px}
-    .hero{padding:104px 0 40px}
-    .intro{padding-block:24px 32px}
+    .hero{padding-top:112px;padding-bottom:56px}
     .chat{padding:20px}
     .chat .q p{font-size:17px}
     .chat .a p{font-size:18px}
-    .plate.big{padding:48px 32px 44px}
-    .plate.big::before{inset:8px;border-width:3px}
-    .screw{width:12px;height:12px}
-    .screw:nth-of-type(1){top:18px;left:18px}.screw:nth-of-type(2){top:18px;right:18px}
-    .screw:nth-of-type(3){bottom:18px;left:18px}.screw:nth-of-type(4){bottom:18px;right:18px}
     .about .lead,.contact .lead{font-size:20px}
     .clients{padding-block:56px}
-    .logos{grid-template-columns:1fr 1fr;gap:24px 32px}
-    .logos img{height:36px}.logos .lg-commission-europeenne{height:64px}.logos .lg-spf-finances{height:48px}.logos .lg-bedigit{height:28px}.logos .lg-inetum{height:20px}.logos .lg-smals{height:40px}
+    .logos-mq .grp{gap:80px;padding-right:80px}
+    .logos-mq img{height:36px}.logos-mq .lg-commission-europeenne{height:60px}.logos-mq .lg-spf-finances{height:48px}.logos-mq .lg-bedigit{height:32px}.logos-mq .lg-inetum{height:20px}.logos-mq .lg-smals{height:44px}
     .services,.steps{margin-top:40px}
-    .svc{grid-template-columns:1fr;gap:16px;padding:0 0 36px}
+    .svc{grid-template-columns:1fr;padding:24px 0}
     .split{grid-template-columns:1fr}
-    .contact .split{gap:0}
-    .contact .split>div{padding-block:72px 56px}
-    .address{margin-inline:-24px;padding:48px 24px}
+    .contact address{justify-self:start}
   }
   @media (max-width:480px){
     .tools{gap:0}
-    .plate.big{padding:48px 28px 40px}
     .steps{grid-template-columns:1fr}
-    .step{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:20px}
+    .step{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px}
     .step .num{grid-row:span 2}
     .step h3{margin:0 0 4px}
-    .address{gap:12px}
-    .address .plate{padding:24px 20px 20px}
-    .address .num{width:64px;height:60px;font-size:32px}
     .actions .btn{flex:1 1 auto}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
+    .logos-mq{overflow-x:auto}
   }
 </style>
 </head>
@@ -293,52 +255,36 @@
   </div>
 </nav>
 
-<header class="hero wall" id="top">
-  <div class="wrap">
-    <div class="plate big">
-      <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
-      <span class="town">Bruxelles – Brussel</span>
-      <h1 data-i18n="hero.title">Sites web, applications et IA pour les entreprises de Bruxelles</h1>
-      <span class="o" aria-hidden="true" data-i18n="hero.o">Websites, applicaties en AI voor Brusselse bedrijven</span>
-    </div>
+<header class="hero wrap" id="top">
+  <div>
+    <h1 data-i18n="hero.title">Sites web, applications et IA pour les entreprises de Bruxelles</h1>
+    <div class="actions"><a href="#contact" class="btn solid" data-i18n="nav.cta">Démarrer un projet</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
   </div>
-</header>
-
-<div class="intro">
-  <div class="wrap under">
     <div class="chat">
       <div class="q"><span class="who" data-i18n="hero.you">Vous</span><p data-stream="type" data-delay="150" data-i18n="hero.q">Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?</p></div>
       <div class="a"><img src="logos/idiz-tech.png" alt="" width="36" height="36"><div><span class="who">Idiz Tech</span><p data-stream data-delay="1200" data-i18n="hero.a">Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.</p></div></div>
     </div>
-      <div class="actions"><a href="#contact" class="btn solid" data-i18n="nav.cta">Démarrer un projet</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
-  </div>
-</div>
+</header>
 
 <section class="clients" id="clients">
   <div class="wrap">
     <h2 data-i18n="clients">Ils nous font confiance</h2>
-    <ul class="logos">
-      <li><img class="lg-spf-finances" src="logos/spf-finances.png" alt="SPF Finances"></li>
-      <li><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt="Genesis Consult"></li>
-      <li><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt="Cronos Europa"></li>
-      <li><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt="Commission européenne"></li>
-      <li><img class="lg-bedigit" src="logos/bedigit.png" alt="Bedigit"></li>
-      <li><img class="lg-b2r" src="logos/b2r.png" alt="Business to Responsibility"></li>
-      <li><img class="lg-inetum" src="logos/inetum.png" alt="Inetum"></li>
-      <li><img class="lg-smals" src="logos/smals.png" alt="Smals"></li>
-    </ul>
   </div>
+  <div class="logos-mq"><div class="track">
+    <div class="grp"><img class="lg-spf-finances" src="logos/spf-finances.png" alt="SPF Finances"><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt="Genesis Consult"><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt="Cronos Europa"><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt="Commission européenne"><img class="lg-bedigit" src="logos/bedigit.png" alt="Bedigit"><img class="lg-b2r" src="logos/b2r.png" alt="Business to Responsibility"><img class="lg-inetum" src="logos/inetum.png" alt="Inetum"><img class="lg-smals" src="logos/smals.png" alt="Smals"></div>
+    <div class="grp" aria-hidden="true"><img class="lg-spf-finances" src="logos/spf-finances.png" alt=""><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt=""><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt=""><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt=""><img class="lg-bedigit" src="logos/bedigit.png" alt=""><img class="lg-b2r" src="logos/b2r.png" alt=""><img class="lg-inetum" src="logos/inetum.png" alt=""><img class="lg-smals" src="logos/smals.png" alt=""></div>
+  </div></div>
 </section>
 
 <section id="services">
   <div class="wrap">
     <h2 data-i18n="svc.title">Ce que nous faisons</h2>
     <div class="services">
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.1.t">Sites web</h3><span class="o" aria-hidden="true" data-i18n="svc.1.o">Websites</span></div><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.2.t">Applications</h3><span class="o" aria-hidden="true" data-i18n="svc.2.o">Applicaties</span></div><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.3.t">Support IT</h3><span class="o" aria-hidden="true" data-i18n="svc.3.o">IT-support</span></div><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><span class="o" aria-hidden="true" data-i18n="svc.4.o">Advies &amp; automatisering</span></div><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
-      <article class="svc"><div class="plate"><h3 data-i18n="svc.5.t">Intégration de l'IA</h3><span class="o" aria-hidden="true" data-i18n="svc.5.o">AI-integratie</span></div><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents, directement dans les outils que vous utilisez déjà.</p></article>
+      <article class="svc"><h3 data-i18n="svc.1.t">Sites web</h3><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
+      <article class="svc"><h3 data-i18n="svc.2.t">Applications</h3><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
+      <article class="svc"><h3 data-i18n="svc.3.t">Support IT</h3><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
+      <article class="svc"><h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
+      <article class="svc"><h3 data-i18n="svc.5.t">Intégration de l'IA</h3><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents, directement dans les outils que vous utilisez déjà.</p></article>
     </div>
   </div>
 </section>
@@ -392,10 +338,7 @@
         <a class="btn" id="tel-link" href="tel:+32484958344" aria-label="Appeler le +32 484 95 83 44"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+32 484 95 83 44</a>
       </div>
     </div>
-    <address class="address wall">
-      <span class="plate">Rue des Anciens Étangs <span class="o">1190 Forest – Vorst</span></span>
-      <span class="num">40</span>
-    </address>
+    <address>Idiz Tech<br>Rue des Anciens Étangs 40<br>1190 Forest</address>
   </div>
 </section>
 
@@ -419,7 +362,7 @@
       "nav.method": "Méthode",
       "nav.about": "À propos",
       "nav.cta": "Démarrer un projet",
-      "hero.title": "Sites web, applications et IA pour les entreprises de Bruxelles",
+      "hero.title": "Sites web, applications et IA pour les entreprises de Bruxelles",
       "hero.a": "Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.",
       "hero.q": "Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?",
       "hero.you": "Vous",
@@ -466,12 +409,6 @@
       "mail.subject": "Prise de contact via idiztech.be",
       "mail.body": "Bonjour,\n\nJe souhaiterais échanger avec vous au sujet d'un projet.\n\nNom :\nEntreprise :\nTéléphone :\nBesoin :\n\nCordialement,",
       "tel.label": "Appeler le +32 484 95 83 44",
-      "hero.o": "Websites, applicaties en AI voor Brusselse bedrijven",
-      "svc.1.o": "Websites",
-      "svc.2.o": "Applicaties",
-      "svc.3.o": "IT-support",
-      "svc.4.o": "Advies & automatisering",
-      "svc.5.o": "AI-integratie",
       "a.f1.t": "Fondée en",
       "a.f1.d": "2021, à Bruxelles",
       "a.f2.t": "Langues de travail",
@@ -535,12 +472,6 @@
       "mail.subject": "Contactaanvraag via idiztech.be",
       "mail.body": "Goedendag,\n\nIk zou graag met u praten over een project.\n\nNaam:\nBedrijf:\nTelefoon:\nBehoefte:\n\nMet vriendelijke groeten,",
       "tel.label": "Bel +32 484 95 83 44",
-      "hero.o": "Sites web, applications et IA pour les entreprises de Bruxelles",
-      "svc.1.o": "Sites web",
-      "svc.2.o": "Applications",
-      "svc.3.o": "Support IT",
-      "svc.4.o": "Conseil & automatisation",
-      "svc.5.o": "Intégration de l'IA",
       "a.f1.t": "Opgericht in",
       "a.f1.d": "2021, in Brussel",
       "a.f2.t": "Werktalen",
@@ -604,12 +535,6 @@
       "mail.subject": "Contact request via idiztech.be",
       "mail.body": "Hello,\n\nI would like to discuss a project with you.\n\nName:\nCompany:\nPhone:\nYour needs:\n\nKind regards,",
       "tel.label": "Call +32 484 95 83 44",
-      "hero.o": "Sites web, applications et IA – Websites, applicaties en AI",
-      "svc.1.o": "Sites web – Websites",
-      "svc.2.o": "Applications – Applicaties",
-      "svc.3.o": "Support IT – IT-support",
-      "svc.4.o": "Conseil – Advies",
-      "svc.5.o": "Intégration de l'IA – AI-integratie",
       "a.f1.t": "Founded in",
       "a.f1.d": "2021, in Brussels",
       "a.f2.t": "Working languages",
