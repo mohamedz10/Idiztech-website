@@ -107,7 +107,8 @@
   h3{font-weight:600}
 
   /* clients */
-  .clients{padding-block:56px;border-block:1px solid var(--line)}
+  .clients{padding-block:56px;border-top:1px solid var(--line)}
+  #services{border-top:1px solid var(--line)}
   .clients h2{font-size:20px;letter-spacing:0;line-height:1.3;margin-bottom:32px}
   .logos-mq{overflow:hidden;white-space:nowrap;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .logos-mq .track{display:inline-flex;animation:mq 60s linear infinite}
@@ -218,10 +219,10 @@
   <div class="wrap bar">
     <a href="#top" class="logo" aria-label="Idiz Tech"><img src="logos/idiz-tech.png" alt="Idiz Tech" width="44" height="44"></a>
     <ul>
-      <li><a href="#clients" data-i18n="nav.clients">Clients</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#methode" data-i18n="nav.method">Méthode</a></li>
       <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#clients" data-i18n="nav.clients">Clients</a></li>
       <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
     </ul>
     <div class="tools">
@@ -244,10 +245,10 @@
   <div class="mnav" id="mnav">
     <div class="wrap">
       <ul>
-        <li><a href="#clients" data-i18n="nav.clients">Clients</a></li>
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#methode" data-i18n="nav.method">Méthode</a></li>
         <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#clients" data-i18n="nav.clients">Clients</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="#contact" class="btn" data-i18n="nav.cta">Démarrer un projet</a></li>
       </ul>
@@ -265,16 +266,6 @@
       <div class="a"><img src="logos/idiz-tech.png" alt="" width="36" height="36"><div><span class="who">Idiz Tech</span><p data-stream data-delay="1200" data-i18n="hero.a">Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.</p></div></div>
     </div>
 </header>
-
-<section class="clients" id="clients">
-  <div class="wrap">
-    <h2 data-i18n="clients">Ils nous font confiance</h2>
-  </div>
-  <div class="logos-mq"><div class="track">
-    <div class="grp"><img class="lg-spf-finances" src="logos/spf-finances.png" alt="SPF Finances"><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt="Genesis Consult"><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt="Cronos Europa"><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt="Commission européenne"><img class="lg-bedigit" src="logos/bedigit.png" alt="Bedigit"><img class="lg-b2r" src="logos/b2r.png" alt="Business to Responsibility"><img class="lg-inetum" src="logos/inetum.png" alt="Inetum"><img class="lg-smals" src="logos/smals.png" alt="Smals"></div>
-    <div class="grp" aria-hidden="true"><img class="lg-spf-finances" src="logos/spf-finances.png" alt=""><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt=""><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt=""><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt=""><img class="lg-bedigit" src="logos/bedigit.png" alt=""><img class="lg-b2r" src="logos/b2r.png" alt=""><img class="lg-inetum" src="logos/inetum.png" alt=""><img class="lg-smals" src="logos/smals.png" alt=""></div>
-  </div></div>
-</section>
 
 <section id="services">
   <div class="wrap">
@@ -313,6 +304,16 @@
       </dl>
     </div>
   </div>
+</section>
+
+<section class="clients" id="clients">
+  <div class="wrap">
+    <h2 data-i18n="clients">Ils nous font confiance</h2>
+  </div>
+  <div class="logos-mq"><div class="track">
+    <div class="grp"><img class="lg-spf-finances" src="logos/spf-finances.png" alt="SPF Finances"><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt="Genesis Consult"><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt="Cronos Europa"><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt="Commission européenne"><img class="lg-bedigit" src="logos/bedigit.png" alt="Bedigit"><img class="lg-b2r" src="logos/b2r.png" alt="Business to Responsibility"><img class="lg-inetum" src="logos/inetum.png" alt="Inetum"><img class="lg-smals" src="logos/smals.png" alt="Smals"></div>
+    <div class="grp" aria-hidden="true"><img class="lg-spf-finances" src="logos/spf-finances.png" alt=""><img class="lg-genesis-consult" src="logos/genesis-consult.png" alt=""><img class="lg-cronos-europa" src="logos/cronos-europa.png" alt=""><img class="lg-commission-europeenne" src="logos/commission-europeenne.png" alt=""><img class="lg-bedigit" src="logos/bedigit.png" alt=""><img class="lg-b2r" src="logos/b2r.png" alt=""><img class="lg-inetum" src="logos/inetum.png" alt=""><img class="lg-smals" src="logos/smals.png" alt=""></div>
+  </div></div>
 </section>
 
 <section id="faq">
