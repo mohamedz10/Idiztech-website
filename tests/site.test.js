@@ -59,7 +59,7 @@ async function openPage(browser, url, opts = {}) {
 async function showAll(page) {
   const { width } = page.viewportSize();
   await page.setViewportSize({ width, height: await page.evaluate(() => document.documentElement.scrollHeight) });
-  await page.waitForFunction(() => [...document.querySelectorAll('[data-stream]')].every(el => el.closest('details:not([open]) > p') || el._state === 'done' && !el.querySelector('.caret')), null, { timeout: 30000 })
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-stream]')].every(el => el.closest('details:not([open]) > p, [hidden]') || el._state === 'done' && !el.querySelector('.caret')), null, { timeout: 30000 })
     .catch(() => { throw new Error('certains textes ne finissent jamais de s\'écrire'); });
 }
 function lum(rgb) {
@@ -96,7 +96,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
       await showAll(page);
       const r = await page.evaluate(() => {
         const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
-        const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => !e.closest('details:not([open]) > p') && (e.style.opacity === '0' || !e.textContent.trim())).length;
+        const invisible = [...document.querySelectorAll('[data-stream]')].filter(e => !e.closest('details:not([open]) > p, [hidden]') && (e.style.opacity === '0' || !e.textContent.trim())).length;
         // elements sticking out of the viewport (the marquee and the closed mobile menu are clipped on purpose)
         const wide = [...document.querySelectorAll('body *')].filter(e => {
           if (e.closest('.logos-mq') || e.closest('.mnav')) return false;
@@ -256,7 +256,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
   }
   await test('en mode clair, les boutons sont bleu roi et lisibles', async () => {
     const { ctx, page } = await openPage(browser, URL);
-    const c = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('#mail-link')); return [s.backgroundColor, s.color, getComputedStyle(document.querySelector('#tel-link')).borderColor]; });
+    const c = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.hero .btn.solid, #top .btn.solid')); return [s.backgroundColor, s.color, getComputedStyle(document.querySelector('#tel-link')).borderColor]; });
     await ctx.close();
     const [r, g, b] = c[0].match(/\d+/g).map(Number);
     assert(b > 150 && r < 80 && g < 100, 'fond du bouton : ' + c[0]);
@@ -310,7 +310,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     await page.waitForTimeout(2500);
     const end = await read();
     await ctx.close();
-    assert(n === 23, `${n} textes animés au lieu de 23`);
+    assert(n === 30, `${n} textes animés au lieu de 30`);
     assert(mid[0], 'pas de curseur pendant l\'écriture');
     assert(mid[1].length < I18N.fr['svc.1.d'].length, 'le texte était déjà complet (pas d\'effet)');
     assert(!end[0], 'le curseur reste affiché');
@@ -400,7 +400,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
 
   /* 10. FAQ */
   console.log('\nFAQ');
-  await test('la FAQ a 5 questions qui s\'ouvrent et se ferment au clic', async () => {
+  await test('la FAQ a 6 questions qui s\'ouvrent et se ferment au clic', async () => {
     const { ctx, page } = await openPage(browser, URL);
     const n = await page.locator('#faq details').count();
     await page.locator('#faq summary').first().scrollIntoViewIfNeeded();
@@ -410,7 +410,7 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
     await page.locator('#faq summary').first().click();
     const closed = await page.evaluate(() => !document.querySelector('#faq details').open);
     await ctx.close();
-    assert(n === 5, `${n} questions`);
+    assert(n === 6, `${n} questions`);
     assert(open && visible, 'la réponse ne s\'affiche pas');
     assert(closed, 'la question ne se referme pas');
   });
@@ -429,6 +429,44 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - 
       await page.click('#faq summary'); await state(a, 'pending');
     }
     await ctx.close();
+  });
+
+  /* 10b. Guided request */
+  console.log('\nDemande de devis');
+  for (const l of LANGS) {
+    await test(`${l.toUpperCase()} : trois réponses donnent un e-mail complet dans la bonne langue`, async () => {
+      const { ctx, page, problems } = await openPage(browser, URL);
+      await page.click(`.langs [data-lang="${l}"]`);
+      const shown = () => page.evaluate(() => [...document.querySelectorAll('.turn')].filter(t => !t.hidden).length);
+      assert(await shown() === 1, 'une seule question au départ');
+      await page.click('[data-step="1"][data-v="2"]'); assert(await shown() === 2, 'question 2 absente');
+      await page.click('[data-step="2"][data-v="1"]'); assert(await shown() === 3, 'question 3 absente');
+      await page.click('[data-step="3"][data-v="2"]'); assert(await shown() === 4, 'message absent');
+      await page.click('[data-step="1"][data-v="5"]'); // changing an answer updates the message
+      const r = await page.evaluate(() => [document.querySelector('#brief-send').href, document.querySelector('#brief-text').textContent]);
+      await ctx.close();
+      const u = new globalThis.URL(r[0]), d = I18N[l], body = u.searchParams.get('body');
+      assert(!problems.length, problems.join('\n'));
+      assert(u.pathname === EMAIL && body === r[1], 'e-mail différent du message affiché');
+      assert(u.searchParams.get('subject').includes(d['svc.5.t']), 'objet : ' + u.searchParams.get('subject'));
+      for (const k of ['svc.5.t', 'b.2.1', 'b.3.2']) assert(body.includes(d[k]), 'manque : ' + d[k]);
+    });
+  }
+  await test('cliquer sur un besoin (accueil ou services) mène à la demande, déjà remplie', async () => {
+    const { ctx, page } = await openPage(browser, URL);
+    for (const [sel, v] of [['.chat [data-need="5"]', '5'], ['.ask[data-need="3"]', '3']]) {
+      await page.click(sel); await page.waitForTimeout(1200);
+      const r = await page.evaluate(() => [Math.round(document.querySelector('#brief').getBoundingClientRect().top), document.querySelector('[data-step="1"][aria-pressed="true"]').dataset.v, document.querySelectorAll('.turn')[1].hidden]);
+      assert(r[0] >= 70 && r[0] < 300 && r[1] === v && !r[2], sel + ' → ' + JSON.stringify(r));
+    }
+    await ctx.close();
+  });
+  await test('mobile : la barre « devis » apparaît après l\'accueil et disparaît au contact', async () => {
+    const { ctx, page } = await openPage(browser, URL, { viewport: { width: 390, height: 844 } });
+    const on = async s => { await page.evaluate(s => document.querySelector(s).scrollIntoView(), s); await page.waitForTimeout(500); return page.isVisible('#bar-m'); };
+    const r = [await on('#top'), await on('#methode'), await on('#contact')];
+    await ctx.close();
+    assert(r.join() === 'false,true,false', r.join());
   });
 
   /* 11. Legal pages */
