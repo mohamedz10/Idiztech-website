@@ -101,6 +101,12 @@
   .caret{display:inline-block;width:.5em;height:1em;background:var(--link);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
+  .note{margin-top:20px;color:var(--mute);font-size:17px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--link);border-radius:8px;background:var(--bg);color:var(--link);font-size:16px;font-weight:600;line-height:1.25;text-align:left;transition:background-color .15s,color .15s}
+  .chip:hover,.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .chat .chips{margin:16px 0 0 48px}
+
   /* sections */
   section{padding-block:112px}
   h2{font:600 clamp(32px,3.6vw,48px)/1.08 var(--sans);letter-spacing:-.02em;text-wrap:balance}
@@ -127,8 +133,24 @@
   .svc h3{font-size:clamp(24px,2.3vw,30px);line-height:1.2;letter-spacing:-.01em}
   .svc p{color:var(--mute);max-width:34em}
 
+  .svc .need{color:var(--fg);font-weight:600;font-size:19px;line-height:1.4;margin-bottom:6px}
+  .svc .ask{display:inline-block;margin-top:10px;padding:4px 0;color:var(--link);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+  .svc .ask:hover{text-decoration-thickness:2px}
+
+  /* grant: the one solid blue block of the page */
+  .grant{background:var(--accent);color:var(--on-accent);padding-block:88px}
+  .grant .figure{margin-top:36px;font-size:20px;line-height:1.4}
+  .grant .figure strong{display:block;font-size:clamp(56px,8vw,112px);line-height:1;font-weight:600;letter-spacing:-.035em}
+  .grant .figure span{display:block;margin-top:12px}
+  .grant .lead{font-size:22px;line-height:1.5}
+  .grant .caret{background:currentColor}
+  .grant .actions{margin-top:28px;align-items:center;gap:16px 24px}
+  .grant .official{padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .grant .src{margin-top:28px;font-size:15px;line-height:1.5;color:#dbe2fb}
+  .grant :focus-visible{outline-color:#fff}
+  .btn.light,.btn.light:hover{background:#fff;border-color:#fff;color:#1733ab}
+
   /* method */
-  .method{border-top:1px solid var(--line)}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 32px;margin-top:48px;list-style:none}
   .num{font-size:20px;line-height:1.3;font-weight:600;color:var(--link);font-variant-numeric:tabular-nums}
   .step h3{font-size:21px;line-height:1.3;margin:8px 0}
@@ -159,10 +181,19 @@
 
   /* contact */
   .contact{background:var(--soft)}
-  .contact .split{align-items:end}
   .contact h2{font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-.03em}
   .contact .lead{font-size:22px;line-height:1.45;margin:24px 0 32px;max-width:26em}
-  .contact address{font-style:normal;color:var(--mute);justify-self:end}
+  .contact .direct{font-weight:600;margin-bottom:12px}
+  .contact address{font-style:normal;color:var(--mute);margin-top:32px}
+  .brief{scroll-margin-top:96px;background:var(--bg);border-radius:12px;padding:28px;min-width:0}
+  .brief .who{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:16px}
+  .brief .who img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+  .turn{margin-top:20px}
+  .turn+.turn{margin-top:28px}
+  .say{font-size:20px;line-height:1.4;font-weight:600;margin-bottom:12px}
+  .brief pre{font:400 16px/1.5 var(--sans);white-space:pre-wrap;overflow-wrap:break-word;background:var(--soft);border-radius:8px;padding:16px;margin-bottom:16px}
+
+  .bar-m{display:none}
 
   footer{padding-block:32px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap}
@@ -197,7 +228,13 @@
     .services,.steps{margin-top:40px}
     .svc{grid-template-columns:1fr;padding:24px 0}
     .split{grid-template-columns:1fr}
-    .contact address{justify-self:start}
+    .grant{padding-block:64px}
+    .grant .lead{font-size:20px}
+    .brief{padding:20px}
+    .chat .chips{margin-left:0}
+    .bar-m{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);visibility:hidden;transform:translateY(100%);transition:transform .25s var(--ease),visibility .25s}
+    .bar-m.on{visibility:visible;transform:none}
+    .bar-m .btn{flex:1}
   }
   @media (max-width:480px){
     .tools{gap:0}
@@ -235,7 +272,7 @@
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a href="#contact" class="btn" data-i18n="nav.cta">Démarrer un projet</a>
+      <a href="#contact" class="btn" data-i18n="nav.cta">Demander un devis</a>
       <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav">
         <svg class="burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>
         <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -250,7 +287,7 @@
         <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
         <li><a href="#clients" data-i18n="nav.clients">Clients</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-        <li><a href="#contact" class="btn" data-i18n="nav.cta">Démarrer un projet</a></li>
+        <li><a href="#contact" class="btn" data-i18n="nav.cta">Demander un devis</a></li>
       </ul>
     </div>
   </div>
@@ -259,23 +296,39 @@
 <header class="hero wrap" id="top">
   <div>
     <h1 data-i18n="hero.title">Sites web, applications et IA pour les entreprises de Bruxelles</h1>
-    <div class="actions"><a href="#contact" class="btn solid" data-i18n="nav.cta">Démarrer un projet</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
+    <div class="actions"><a href="#contact" class="btn solid" data-i18n="nav.cta">Demander un devis</a><a href="#services" class="btn" data-i18n="hero.more">Nos services</a></div>
+    <p class="note" data-i18n="hero.note">Réponse sous 24 heures, en français, néerlandais ou anglais</p>
   </div>
     <div class="chat">
       <div class="q"><span class="who" data-i18n="hero.you">Vous</span><p data-stream="type" data-delay="150" data-i18n="hero.q">Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?</p></div>
-      <div class="a"><img src="logos/idiz-tech.png" alt="" width="36" height="36"><div><span class="who">Idiz Tech</span><p data-stream data-delay="1200" data-i18n="hero.a">Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.</p></div></div>
+      <div class="a"><img src="logos/idiz-tech.png" alt="" width="36" height="36"><div><span class="who">Idiz Tech</span><p data-stream data-delay="1200" data-i18n="hero.a">Créer votre site ou votre application, intégrer l'IA dans vos outils et dépanner votre informatique. De quoi avez-vous besoin ?</p></div></div>
+      <div class="chips"><a href="#brief" class="chip" data-need="1" data-i18n="svc.1.t">Sites web</a><a href="#brief" class="chip" data-need="2" data-i18n="svc.2.t">Applications</a><a href="#brief" class="chip" data-need="5" data-i18n="svc.5.t">Intégration de l'IA</a><a href="#brief" class="chip" data-need="3" data-i18n="svc.3.t">Support IT</a></div>
     </div>
 </header>
 
 <section id="services">
   <div class="wrap">
-    <h2 data-i18n="svc.title">Ce que nous faisons</h2>
+    <h2 data-i18n="svc.title">De quoi avez-vous besoin ?</h2>
     <div class="services">
-      <article class="svc"><h3 data-i18n="svc.1.t">Sites web</h3><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p></article>
-      <article class="svc"><h3 data-i18n="svc.2.t">Applications</h3><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p></article>
-      <article class="svc"><h3 data-i18n="svc.3.t">Support IT</h3><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p></article>
-      <article class="svc"><h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p></article>
-      <article class="svc"><h3 data-i18n="svc.5.t">Intégration de l'IA</h3><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents, directement dans les outils que vous utilisez déjà.</p></article>
+      <article class="svc"><h3 data-i18n="svc.1.t">Sites web</h3><div><p class="need" data-i18n="svc.1.n">Pour présenter votre activité, vendre en ligne et être trouvé sur Google</p><p data-stream data-i18n="svc.1.d">Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.</p><a href="#brief" class="ask" data-need="1" aria-label="Demander un devis : Sites web"><span data-i18n="svc.ask">Demander un devis</span></a></div></article>
+      <article class="svc"><h3 data-i18n="svc.2.t">Applications</h3><div><p class="need" data-i18n="svc.2.n">Pour remplacer les fichiers Excel et les données encodées deux fois</p><p data-stream data-i18n="svc.2.d">Applications web et mobiles, back-offices et API connectés à vos outils métier.</p><a href="#brief" class="ask" data-need="2" aria-label="Demander un devis : Applications"><span data-i18n="svc.ask">Demander un devis</span></a></div></article>
+      <article class="svc"><h3 data-i18n="svc.3.t">Support IT</h3><div><p class="need" data-i18n="svc.3.n">Pour que votre équipe ne reste pas bloquée par une panne</p><p data-stream data-i18n="svc.3.d">Installation, maintenance et dépannage de votre parc informatique et de votre réseau.</p><a href="#brief" class="ask" data-need="3" aria-label="Demander un devis : Support IT"><span data-i18n="svc.ask">Demander un devis</span></a></div></article>
+      <article class="svc"><h3 data-i18n="svc.4.t">Conseil &amp; automatisation</h3><div><p class="need" data-i18n="svc.4.n">Pour savoir quoi améliorer avant de dépenser</p><p data-stream data-i18n="svc.4.d">Audit, choix des outils et automatisation de vos processus.</p><a href="#brief" class="ask" data-need="4" aria-label="Demander un devis : Conseil &amp; automatisation"><span data-i18n="svc.ask">Demander un devis</span></a></div></article>
+      <article class="svc"><h3 data-i18n="svc.5.t">Intégration de l'IA</h3><div><p class="need" data-i18n="svc.5.n">Pour gagner du temps sur les tâches répétitives</p><p data-stream data-i18n="svc.5.d">Assistants et chatbots, automatisation des tâches répétitives, recherche dans vos documents, directement dans les outils que vous utilisez déjà.</p><a href="#brief" class="ask" data-need="5" aria-label="Demander un devis : Intégration de l'IA"><span data-i18n="svc.ask">Demander un devis</span></a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="grant" id="prime">
+  <div class="wrap split">
+    <div>
+      <h2 data-i18n="p.title">La Région bruxelloise peut payer une partie de votre projet</h2>
+      <p class="figure"><strong data-i18n="p.big">25 à 70 %</strong> <span data-i18n="p.cap">des frais admis, jusqu'à 10 000 € par an</span></p>
+    </div>
+    <div>
+      <p data-stream class="lead" data-i18n="p.text">La prime Digitalisation aide les PME établies à Bruxelles à financer un site internet, la digitalisation de leurs processus ou leur sécurité informatique. La demande doit être introduite avant le début du projet : parlez-nous-en dès le premier échange.</p>
+      <div class="actions"><a href="#contact" class="btn light" data-i18n="p.cta">Parler de mon projet</a><a class="official" id="grant-link" href="https://economie-emploi.brussels/prime-digitalisation" target="_blank" rel="noopener" data-i18n="p.link">Lire les conditions officielles</a></div>
+      <p class="src" data-i18n="p.src">Source : Bruxelles Économie et Emploi, janvier 2027. La Région décide seule de l'octroi, selon votre entreprise, le projet et le prestataire.</p>
     </div>
   </div>
 </section>
@@ -320,7 +373,8 @@
   <div class="wrap split">
     <h2 data-i18n="faq.title">Questions fréquentes</h2>
     <div class="faq">
-      <details><summary><h3 data-stream="type" data-delay="150" data-i18n="faq.1.q">Combien coûte un projet ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-stream data-i18n="faq.1.a">Chaque projet est différent. Après un premier échange, nous vous envoyons un devis clair et détaillé, sans frais cachés.</p></details>
+      <details><summary><h3 data-stream="type" data-delay="150" data-i18n="faq.1.q">Combien coûte un projet ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-stream data-i18n="faq.1.a">Le prix dépend surtout du nombre de pages et de langues, des fonctions (boutique, réservation, espace client) et des outils à connecter. Après un premier échange, vous recevez un devis clair et détaillé, sans frais cachés.</p></details>
+      <details><summary><h3 data-stream="type" data-delay="225" data-i18n="faq.6.q">Puis-je recevoir une prime pour mon projet ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-stream data-i18n="faq.6.a">Peut-être. Si votre PME a un siège d'exploitation en Région bruxelloise et exerce dans un secteur admis, la prime Digitalisation couvre de 25 à 70 % des frais admis, avec un maximum de 10 000 € par an. La demande se fait auprès de la Région, avant de commencer.</p></details>
       <details><summary><h3 data-stream="type" data-delay="300" data-i18n="faq.2.q">Combien de temps faut-il pour créer un site ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-stream data-i18n="faq.2.a">Cela dépend de l'ampleur du projet : un site vitrine va beaucoup plus vite qu'une application sur mesure. Nous fixons ensemble un planning réaliste dès le départ, avec des étapes de validation.</p></details>
       <details><summary><h3 data-stream="type" data-delay="450" data-i18n="faq.3.q">Que se passe-t-il après la mise en ligne ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-stream data-i18n="faq.3.a">Nous restons disponibles pour la maintenance, les mises à jour, les sauvegardes, les évolutions et le support technique. Vous gardez un interlocuteur unique qui connaît votre projet.</p></details>
       <details><summary><h3 data-stream="type" data-delay="600" data-i18n="faq.4.q">Comment intégrez-vous l'IA dans une entreprise ?</h3><span class="pm" aria-hidden="true"></span></summary><p data-stream data-i18n="faq.4.a">Nous partons de vos besoins concrets : répondre plus vite à vos clients, automatiser des tâches répétitives, retrouver l'information dans vos documents. Nous choisissons des outils fiables et veillons à la confidentialité de vos données.</p></details>
@@ -333,13 +387,24 @@
   <div class="wrap split">
     <div>
       <h2 data-i18n="c.title">Parlons de votre projet</h2>
-      <p class="lead" data-stream data-i18n="c.lead">Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.</p>
+      <p data-stream class="lead" data-i18n="c.lead">Répondez à trois questions et votre message est prêt. Nous vous répondons sous 24 heures.</p>
+      <p class="direct" data-i18n="c.direct">Ou contactez-nous directement</p>
       <div class="actions">
-        <a class="btn solid" id="mail-link" href="mailto:info@idiztech.be">info@idiztech.be</a>
+        <a class="btn" id="mail-link" href="mailto:info@idiztech.be">info@idiztech.be</a>
         <a class="btn" id="tel-link" href="tel:+32484958344" aria-label="Appeler le +32 484 95 83 44"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+32 484 95 83 44</a>
       </div>
+      <address>Idiz Tech<br>Rue des Anciens Étangs 40<br>1190 Forest</address>
     </div>
-    <address>Idiz Tech<br>Rue des Anciens Étangs 40<br>1190 Forest</address>
+    <div class="brief" id="brief">
+      <div class="who"><img src="logos/idiz-tech.png" alt="" width="36" height="36"><span>Idiz Tech</span></div>
+      <div class="turn"><p class="say" data-stream="type" data-i18n="b.q1">Bonjour ! De quoi avez-vous besoin ?</p><div class="chips" role="group"><button type="button" class="chip" data-step="1" data-v="1" aria-pressed="false" data-i18n="svc.1.t">Sites web</button><button type="button" class="chip" data-step="1" data-v="2" aria-pressed="false" data-i18n="svc.2.t">Applications</button><button type="button" class="chip" data-step="1" data-v="3" aria-pressed="false" data-i18n="svc.3.t">Support IT</button><button type="button" class="chip" data-step="1" data-v="4" aria-pressed="false" data-i18n="svc.4.t">Conseil &amp; automatisation</button><button type="button" class="chip" data-step="1" data-v="5" aria-pressed="false" data-i18n="svc.5.t">Intégration de l'IA</button></div></div>
+      <div class="turn" hidden><p class="say" data-stream="type" data-i18n="b.q2">Très bien. Où en êtes-vous ?</p><div class="chips" role="group"><button type="button" class="chip" data-step="2" data-v="1" aria-pressed="false" data-i18n="b.2.1">Je pars de zéro</button><button type="button" class="chip" data-step="2" data-v="2" aria-pressed="false" data-i18n="b.2.2">J'ai déjà quelque chose à améliorer</button><button type="button" class="chip" data-step="2" data-v="3" aria-pressed="false" data-i18n="b.2.3">J'ai un problème à régler</button></div></div>
+      <div class="turn" hidden><p class="say" data-stream="type" data-i18n="b.q3">Et pour quand ?</p><div class="chips" role="group"><button type="button" class="chip" data-step="3" data-v="1" aria-pressed="false" data-i18n="b.3.1">Dès que possible</button><button type="button" class="chip" data-step="3" data-v="2" aria-pressed="false" data-i18n="b.3.2">Dans les trois mois</button><button type="button" class="chip" data-step="3" data-v="3" aria-pressed="false" data-i18n="b.3.3">Pas encore de date</button></div></div>
+      <div class="turn" hidden><p class="say" data-stream="type" data-i18n="b.done">Merci ! Votre message est prêt. Ajoutez-y quelques mots si vous voulez, puis envoyez-le.</p>
+        <pre id="brief-text"></pre>
+        <div class="actions"><a class="btn solid" id="brief-send" href="mailto:info@idiztech.be" data-i18n="b.send">Ouvrir mon e-mail</a><button type="button" class="btn" id="brief-copy" aria-live="polite" data-i18n="b.copy">Copier le message</button></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -350,6 +415,8 @@
     <span>Rue des Anciens Étangs 40, 1190 Forest</span>
   </div>
 </footer>
+
+<div class="bar-m" id="bar-m"><a class="btn" href="tel:+32484958344" data-i18n="bar.call">Appeler</a><a class="btn solid" href="#contact" data-i18n="nav.cta">Demander un devis</a></div>
 
 <script>
 (() => {
@@ -362,12 +429,12 @@
       "nav.services": "Services",
       "nav.method": "Méthode",
       "nav.about": "À propos",
-      "nav.cta": "Démarrer un projet",
+      "nav.cta": "Demander un devis",
       "hero.title": "Sites web, applications et IA pour les entreprises de Bruxelles",
-      "hero.a": "Nous concevons des sites web, des applications, des solutions IT et d'intelligence artificielle sur mesure, puis nous restons votre interlocuteur après la mise en ligne.",
+      "hero.a": "Créer votre site ou votre application, intégrer l'IA dans vos outils et dépanner votre informatique. De quoi avez-vous besoin ?",
       "hero.q": "Qu'est-ce qu'Idiz Tech peut faire pour mon entreprise ?",
       "hero.you": "Vous",
-      "svc.title": "Ce que nous faisons",
+      "svc.title": "De quoi avez-vous besoin ?",
       "svc.1.t": "Sites web",
       "svc.1.d": "Sites vitrines et boutiques en ligne sur mesure : rapides, adaptés au mobile et optimisés pour le référencement.",
       "svc.2.t": "Applications",
@@ -393,7 +460,7 @@
       "nav.faq": "FAQ",
       "faq.title": "Questions fréquentes",
       "faq.1.q": "Combien coûte un projet ?",
-      "faq.1.a": "Chaque projet est différent. Après un premier échange, nous vous envoyons un devis clair et détaillé, sans frais cachés.",
+      "faq.1.a": "Le prix dépend surtout du nombre de pages et de langues, des fonctions (boutique, réservation, espace client) et des outils à connecter. Après un premier échange, vous recevez un devis clair et détaillé, sans frais cachés.",
       "faq.2.q": "Combien de temps faut-il pour créer un site ?",
       "faq.2.a": "Cela dépend de l'ampleur du projet : un site vitrine va beaucoup plus vite qu'une application sur mesure. Nous fixons ensemble un planning réaliste dès le départ, avec des étapes de validation.",
       "faq.3.q": "Que se passe-t-il après la mise en ligne ?",
@@ -405,7 +472,7 @@
       "f.legal": "Mentions légales",
       "f.privacy": "Confidentialité",
       "c.title": "Parlons de votre projet",
-      "c.lead": "Un site, une application, un souci informatique ? Écrivez-nous, nous répondons sous 24 heures.",
+      "c.lead": "Répondez à trois questions et votre message est prêt. Nous vous répondons sous 24 heures.",
       "f.vat": "TVA",
       "mail.subject": "Prise de contact via idiztech.be",
       "mail.body": "Bonjour,\n\nJe souhaiterais échanger avec vous au sujet d'un projet.\n\nNom :\nEntreprise :\nTéléphone :\nBesoin :\n\nCordialement,",
@@ -415,7 +482,45 @@
       "a.f2.t": "Langues de travail",
       "a.f2.d": "Français, néerlandais, anglais",
       "a.f3.t": "Réponse à vos messages",
-      "a.f3.d": "Sous 24 heures"
+      "a.f3.d": "Sous 24 heures",
+      "hero.note": "Réponse sous 24 heures, en français, néerlandais ou anglais",
+      "svc.ask": "Demander un devis",
+      "svc.1.n": "Pour présenter votre activité, vendre en ligne et être trouvé sur Google",
+      "svc.2.n": "Pour remplacer les fichiers Excel et les données encodées deux fois",
+      "svc.3.n": "Pour que votre équipe ne reste pas bloquée par une panne",
+      "svc.4.n": "Pour savoir quoi améliorer avant de dépenser",
+      "svc.5.n": "Pour gagner du temps sur les tâches répétitives",
+      "p.title": "La Région bruxelloise peut payer une partie de votre projet",
+      "p.big": "25 à 70 %",
+      "p.cap": "des frais admis, jusqu'à 10 000 € par an",
+      "p.text": "La prime Digitalisation aide les PME établies à Bruxelles à financer un site internet, la digitalisation de leurs processus ou leur sécurité informatique. La demande doit être introduite avant le début du projet : parlez-nous-en dès le premier échange.",
+      "p.cta": "Parler de mon projet",
+      "p.link": "Lire les conditions officielles",
+      "p.src": "Source : Bruxelles Économie et Emploi, janvier 2027. La Région décide seule de l'octroi, selon votre entreprise, le projet et le prestataire.",
+      "faq.6.q": "Puis-je recevoir une prime pour mon projet ?",
+      "faq.6.a": "Peut-être. Si votre PME a un siège d'exploitation en Région bruxelloise et exerce dans un secteur admis, la prime Digitalisation couvre de 25 à 70 % des frais admis, avec un maximum de 10 000 € par an. La demande se fait auprès de la Région, avant de commencer.",
+      "c.direct": "Ou contactez-nous directement",
+      "b.q1": "Bonjour ! De quoi avez-vous besoin ?",
+      "b.q2": "Très bien. Où en êtes-vous ?",
+      "b.q3": "Et pour quand ?",
+      "b.2.1": "Je pars de zéro",
+      "b.2.2": "J'ai déjà quelque chose à améliorer",
+      "b.2.3": "J'ai un problème à régler",
+      "b.3.1": "Dès que possible",
+      "b.3.2": "Dans les trois mois",
+      "b.3.3": "Pas encore de date",
+      "b.done": "Merci ! Votre message est prêt. Ajoutez-y quelques mots si vous voulez, puis envoyez-le.",
+      "b.send": "Ouvrir mon e-mail",
+      "b.copy": "Copier le message",
+      "b.copied": "Message copié",
+      "b.fail": "Copie impossible, utilisez l'e-mail",
+      "b.subject": "Demande de devis",
+      "b.hello": "Bonjour,",
+      "b.l1": "Besoin",
+      "b.l2": "Situation",
+      "b.l3": "Délai",
+      "b.rest": "Quelques mots sur le projet :\n\nNom :\nEntreprise :\nTéléphone :\n\nCordialement,",
+      "bar.call": "Appeler"
     },
     nl: {
       "hero.more": "Onze diensten",
@@ -425,12 +530,12 @@
       "nav.services": "Diensten",
       "nav.method": "Methode",
       "nav.about": "Over ons",
-      "nav.cta": "Start een project",
+      "nav.cta": "Offerte aanvragen",
       "hero.title": "Websites, applicaties en AI voor Brusselse bedrijven",
-      "hero.a": "Wij ontwerpen websites, applicaties, IT- en AI-oplossingen op maat, en blijven uw aanspreekpunt na de lancering.",
+      "hero.a": "Uw website of applicatie bouwen, AI in uw tools integreren en uw IT-problemen oplossen. Wat hebt u nodig?",
       "hero.q": "Wat kan Idiz Tech voor mijn bedrijf doen?",
       "hero.you": "U",
-      "svc.title": "Wat wij doen",
+      "svc.title": "Wat hebt u nodig?",
       "svc.1.t": "Websites",
       "svc.1.d": "Bedrijfswebsites en webshops op maat: snel, mobielvriendelijk en geoptimaliseerd voor zoekmachines.",
       "svc.2.t": "Applicaties",
@@ -456,7 +561,7 @@
       "nav.faq": "FAQ",
       "faq.title": "Veelgestelde vragen",
       "faq.1.q": "Hoeveel kost een project?",
-      "faq.1.a": "Elk project is anders. Na een eerste gesprek sturen we u een duidelijke en gedetailleerde offerte, zonder verborgen kosten.",
+      "faq.1.a": "De prijs hangt vooral af van het aantal pagina's en talen, de functies (webshop, reservaties, klantenzone) en de tools die gekoppeld moeten worden. Na een eerste gesprek krijgt u een duidelijke en gedetailleerde offerte, zonder verborgen kosten.",
       "faq.2.q": "Hoe lang duurt het om een website te bouwen?",
       "faq.2.a": "Dat hangt af van de omvang van het project: een bedrijfswebsite gaat veel sneller dan een applicatie op maat. We leggen samen vanaf het begin een realistische planning vast, met duidelijke validatiemomenten.",
       "faq.3.q": "Wat gebeurt er na de lancering?",
@@ -468,7 +573,7 @@
       "f.legal": "Juridische informatie",
       "f.privacy": "Privacybeleid",
       "c.title": "Vertel ons over uw project",
-      "c.lead": "Een website, een applicatie, een IT-probleem? Schrijf ons, we antwoorden binnen 24 uur.",
+      "c.lead": "Beantwoord drie vragen en uw bericht is klaar. We antwoorden binnen 24 uur.",
       "f.vat": "BTW",
       "mail.subject": "Contactaanvraag via idiztech.be",
       "mail.body": "Goedendag,\n\nIk zou graag met u praten over een project.\n\nNaam:\nBedrijf:\nTelefoon:\nBehoefte:\n\nMet vriendelijke groeten,",
@@ -478,7 +583,45 @@
       "a.f2.t": "Werktalen",
       "a.f2.d": "Nederlands, Frans, Engels",
       "a.f3.t": "Antwoord op uw berichten",
-      "a.f3.d": "Binnen 24 uur"
+      "a.f3.d": "Binnen 24 uur",
+      "hero.note": "Antwoord binnen 24 uur, in het Nederlands, Frans of Engels",
+      "svc.ask": "Offerte aanvragen",
+      "svc.1.n": "Om uw activiteit voor te stellen, online te verkopen en gevonden te worden op Google",
+      "svc.2.n": "Om Excel-bestanden en dubbel ingevoerde gegevens te vervangen",
+      "svc.3.n": "Zodat uw team niet stilvalt door een panne",
+      "svc.4.n": "Om te weten wat beter kan voor u geld uitgeeft",
+      "svc.5.n": "Om tijd te winnen op repetitieve taken",
+      "p.title": "Het Brussels Gewest kan een deel van uw project betalen",
+      "p.big": "25 tot 70%",
+      "p.cap": "van de aanvaarde kosten, tot € 10.000 per jaar",
+      "p.text": "De premie Digitalisering helpt kmo's in Brussel om een website, de digitalisering van hun processen of hun IT-beveiliging te financieren. De aanvraag moet ingediend zijn voor het project start: vertel het ons meteen bij het eerste gesprek.",
+      "p.cta": "Mijn project bespreken",
+      "p.link": "De officiële voorwaarden lezen",
+      "p.src": "Bron: Brussel Economie en Werkgelegenheid, januari 2027. Alleen het Gewest beslist over de toekenning, op basis van uw bedrijf, het project en de dienstverlener.",
+      "faq.6.q": "Kan ik een premie krijgen voor mijn project?",
+      "faq.6.a": "Misschien. Heeft uw kmo een vestiging in het Brussels Gewest en is ze actief in een aanvaarde sector, dan dekt de premie Digitalisering 25 tot 70% van de aanvaarde kosten, met een maximum van € 10.000 per jaar. U vraagt ze aan bij het Gewest, voor u begint.",
+      "c.direct": "Of contacteer ons rechtstreeks",
+      "b.q1": "Hallo! Wat hebt u nodig?",
+      "b.q2": "Goed. Hoe ver staat u?",
+      "b.q3": "En tegen wanneer?",
+      "b.2.1": "Ik begin van nul",
+      "b.2.2": "Ik heb al iets dat beter kan",
+      "b.2.3": "Ik heb een probleem op te lossen",
+      "b.3.1": "Zo snel mogelijk",
+      "b.3.2": "Binnen drie maanden",
+      "b.3.3": "Nog geen datum",
+      "b.done": "Dank u! Uw bericht is klaar. Voeg er nog iets aan toe als u wilt en verstuur het.",
+      "b.send": "Mijn e-mail openen",
+      "b.copy": "Bericht kopiëren",
+      "b.copied": "Bericht gekopieerd",
+      "b.fail": "Kopiëren lukt niet, gebruik de e-mail",
+      "b.subject": "Offerteaanvraag",
+      "b.hello": "Goedendag,",
+      "b.l1": "Nood",
+      "b.l2": "Situatie",
+      "b.l3": "Timing",
+      "b.rest": "Enkele woorden over het project:\n\nNaam:\nBedrijf:\nTelefoon:\n\nMet vriendelijke groeten,",
+      "bar.call": "Bellen"
     },
     en: {
       "hero.more": "Our services",
@@ -488,12 +631,12 @@
       "nav.services": "Services",
       "nav.method": "Method",
       "nav.about": "About",
-      "nav.cta": "Start a project",
+      "nav.cta": "Request a quote",
       "hero.title": "Websites, apps and AI for Brussels businesses",
-      "hero.a": "We design websites, applications and custom IT and AI solutions, and stay your point of contact after launch.",
+      "hero.a": "Build your website or app, bring AI into your tools and fix your IT problems. What do you need?",
       "hero.q": "What can Idiz Tech do for my business?",
       "hero.you": "You",
-      "svc.title": "What we do",
+      "svc.title": "What do you need?",
       "svc.1.t": "Websites",
       "svc.1.d": "Custom showcase and e-commerce sites: fast, responsive and optimised for search engines.",
       "svc.2.t": "Applications",
@@ -519,7 +662,7 @@
       "nav.faq": "FAQ",
       "faq.title": "Frequently asked questions",
       "faq.1.q": "How much does a project cost?",
-      "faq.1.a": "Every project is different. After a first conversation, we send you a clear, detailed quote with no hidden costs.",
+      "faq.1.a": "The price mostly depends on the number of pages and languages, the features (shop, bookings, client area) and the tools to connect. After a first conversation you receive a clear, detailed quote with no hidden costs.",
       "faq.2.q": "How long does it take to build a website?",
       "faq.2.a": "It depends on the scope: a showcase site is much quicker than a custom application. We agree on a realistic schedule from the start, with clear review milestones.",
       "faq.3.q": "What happens after launch?",
@@ -531,7 +674,7 @@
       "f.legal": "Legal notice",
       "f.privacy": "Privacy policy",
       "c.title": "Let's talk about your project",
-      "c.lead": "A website, an app, an IT issue? Write to us, we reply within 24 hours.",
+      "c.lead": "Answer three questions and your message is ready. We reply within 24 hours.",
       "f.vat": "VAT",
       "mail.subject": "Contact request via idiztech.be",
       "mail.body": "Hello,\n\nI would like to discuss a project with you.\n\nName:\nCompany:\nPhone:\nYour needs:\n\nKind regards,",
@@ -541,7 +684,45 @@
       "a.f2.t": "Working languages",
       "a.f2.d": "English, French, Dutch",
       "a.f3.t": "Reply to your messages",
-      "a.f3.d": "Within 24 hours"
+      "a.f3.d": "Within 24 hours",
+      "hero.note": "Reply within 24 hours, in English, French or Dutch",
+      "svc.ask": "Request a quote",
+      "svc.1.n": "To present your business, sell online and be found on Google",
+      "svc.2.n": "To replace Excel files and data typed in twice",
+      "svc.3.n": "So a breakdown does not hold your team up",
+      "svc.4.n": "To know what to improve before you spend",
+      "svc.5.n": "To save time on repetitive tasks",
+      "p.title": "The Brussels Region can pay part of your project",
+      "p.big": "25 to 70%",
+      "p.cap": "of eligible costs, up to €10,000 a year",
+      "p.text": "The Digitalisation grant helps SMEs based in Brussels pay for a website, the digitalisation of their processes or their IT security. The application must be filed before the project starts, so mention it when we first talk.",
+      "p.cta": "Talk about my project",
+      "p.link": "Read the official conditions",
+      "p.src": "Source: Brussels Economy and Employment, January 2027. The Region alone decides, based on your company, the project and the provider.",
+      "faq.6.q": "Can I get a grant for my project?",
+      "faq.6.a": "Possibly. If your SME has a place of business in the Brussels Region and works in an eligible sector, the Digitalisation grant covers 25 to 70% of eligible costs, up to €10,000 a year. You apply to the Region before starting.",
+      "c.direct": "Or contact us directly",
+      "b.q1": "Hello! What do you need?",
+      "b.q2": "Great. Where do you stand?",
+      "b.q3": "And by when?",
+      "b.2.1": "I'm starting from scratch",
+      "b.2.2": "I have something to improve",
+      "b.2.3": "I have a problem to fix",
+      "b.3.1": "As soon as possible",
+      "b.3.2": "Within three months",
+      "b.3.3": "No date yet",
+      "b.done": "Thank you! Your message is ready. Add a few words if you like, then send it.",
+      "b.send": "Open my email",
+      "b.copy": "Copy the message",
+      "b.copied": "Message copied",
+      "b.fail": "Could not copy, please use email",
+      "b.subject": "Quote request",
+      "b.hello": "Hello,",
+      "b.l1": "Need",
+      "b.l2": "Starting point",
+      "b.l3": "Timing",
+      "b.rest": "A few words about the project:\n\nName:\nCompany:\nPhone:\n\nKind regards,",
+      "bar.call": "Call"
     }
   };
 
@@ -554,6 +735,31 @@
   /* ---------- language ---------- */
   let lang = store.get('idiz-lang');
   if (!I18N[lang]) { const n = (navigator.language || 'fr').slice(0,2).toLowerCase(); lang = I18N[n] ? n : 'fr'; }
+
+  /* ---------- guided request: three answers become an email, nothing is sent or stored by the site ---------- */
+  const brief = document.getElementById('brief'), turns = [...brief.querySelectorAll('.turn')], picks = {};
+  const colon = () => lang === 'fr' ? ' : ' : ': ';
+  const writeBrief = () => {
+    if (!picks[3]) return;
+    const d = I18N[lang], need = d['svc.' + picks[1] + '.t'];
+    const text = [d['b.hello'], '', d['b.l1'] + colon() + need, d['b.l2'] + colon() + d['b.2.' + picks[2]], d['b.l3'] + colon() + d['b.3.' + picks[3]], '', d['b.rest']].join('\n');
+    document.getElementById('brief-text').textContent = text;
+    document.getElementById('brief-send').href = 'mailto:info@idiztech.be?subject=' + encodeURIComponent(d['b.subject'] + colon() + need) + '&body=' + encodeURIComponent(text);
+  };
+  const pick = (step, v) => {
+    picks[step] = v;
+    brief.querySelectorAll('[data-step="' + step + '"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    // show the next question, and the message once all three are answered
+    turns.forEach((t, i) => { t.hidden = i > 0 && !Array.from({length: i}, (_, k) => picks[k + 1]).every(Boolean); });
+    writeBrief();
+  };
+  brief.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) pick(+b.dataset.step, b.dataset.v); });
+  document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => pick(1, a.dataset.need)));
+  document.getElementById('brief-copy').addEventListener('click', async e => {
+    const b = e.currentTarget; let k = 'b.copied';
+    try { await navigator.clipboard.writeText(document.getElementById('brief-text').textContent); } catch (err) { k = 'b.fail'; }
+    b.textContent = I18N[lang][k]; setTimeout(() => { b.textContent = I18N[lang]['b.copy']; }, 2500);
+  });
 
   const applyLang = l => {
     lang = l; const d = I18N[l];
@@ -570,6 +776,9 @@
       el.textContent = txt;
     });
     document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.querySelectorAll('.ask').forEach(a => a.setAttribute('aria-label', d['svc.ask'] + colon() + d['svc.' + a.dataset.need + '.t']));
+    document.getElementById('grant-link').href = l === 'nl' ? 'https://economie-werk.brussels/premie-digitalisering' : 'https://economie-emploi.brussels/prime-digitalisation';
+    writeBrief();
   };
   document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { applyLang(b.dataset.lang); store.set('idiz-lang', b.dataset.lang); }));
 
@@ -596,6 +805,11 @@
   const setMenu = open => { nav.classList.toggle('open', open); mbtn.setAttribute('aria-expanded', open); };
   mbtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* ---------- phone: quote bar between the hero and the contact section ---------- */
+  const seen = {}, barM = document.getElementById('bar-m');
+  const bio = new IntersectionObserver(es => { es.forEach(e => { seen[e.target.id || 'foot'] = e.isIntersecting; }); barM.classList.toggle('on', !seen.top && !seen.contact && !seen.foot); });
+  [document.getElementById('top'), document.getElementById('contact'), document.querySelector('footer')].forEach(x => bio.observe(x));
 
   applyLang(lang);
 
