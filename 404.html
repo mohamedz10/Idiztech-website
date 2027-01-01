@@ -8,21 +8,20 @@
 <link rel="icon" type="image/png" href="/logos/idiz-tech.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-  :root{--bg:#f6f3ec;--fg:#1f1b16;--mute:#665e53;--line:#e2dccf;--soft:#efeae0;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
-  :root[data-theme="dark"]{--bg:#161513;--fg:#efe9de;--mute:#a39c90;--line:#2c2925;--soft:#1c1a18;--accent:#efe9de;--on-accent:#161513;color-scheme:dark}
+  :root{--bg:#ffffff;--fg:#111317;--mute:#575c66;--line:#dfe1e5;--soft:#f3f4f6;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light}
+  :root[data-theme="dark"]{--bg:#101114;--fg:#eeeff1;--mute:#a4a8b0;--line:#2d3036;--soft:#191b1f;--accent:#a3b4f7;--on-accent:#101114;color-scheme:dark}
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;
-    background:var(--bg);color:var(--fg);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;
+    background:var(--bg);color:var(--fg);font:400 17px/1.6 "Sofia Sans",system-ui,sans-serif;
     padding:40px max(24px,env(safe-area-inset-left,0px)) 40px max(24px,env(safe-area-inset-right,0px))}
   img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-  .code{font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
-  h1{font:400 clamp(44px,8vw,96px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
-  h1 .m{color:var(--mute)}
+  .code{font-weight:600;color:var(--mute)}
+  h1{font:600 clamp(36px,7vw,68px)/1.05 "Sofia Sans",system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
   p{color:var(--mute);max-width:32em}
-  a.btn{display:inline-flex;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);align-items:center;height:44px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;margin-top:8px;transition:background-color .2s,color .2s}
+  a.btn{display:inline-flex;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);align-items:center;height:44px;padding:0 20px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;margin-top:8px;transition:background-color .2s,color .2s}
   a.btn:hover{background:transparent;color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 </style>
@@ -30,18 +29,18 @@
 <body>
   <a href="/" aria-label="Idiz Tech"><img src="/logos/idiz-tech.png" alt="Idiz Tech" width="64" height="64"></a>
   <div class="code">404</div>
-  <h1 id="t">Page <span class="m">introuvable</span></h1>
+  <h1 id="t">Page introuvable</h1>
   <p id="d">Cette page n'existe pas ou a été déplacée.</p>
   <a class="btn" id="b" href="/">Retour à l'accueil</a>
 <script>
 (function(){
-  var T={fr:["Page <span class=\"m\">introuvable</span>","Cette page n'existe pas ou a été déplacée.","Retour à l'accueil"],
-         nl:["Pagina <span class=\"m\">niet gevonden</span>","Deze pagina bestaat niet of werd verplaatst.","Terug naar home"],
-         en:["Page <span class=\"m\">not found</span>","This page doesn't exist or has been moved.","Back to home"]};
+  var T={fr:["Page introuvable","Cette page n'existe pas ou a été déplacée.","Retour à l'accueil"],
+         nl:["Pagina niet gevonden","Deze pagina bestaat niet of werd verplaatst.","Terug naar home"],
+         en:["Page not found","This page doesn't exist or has been moved.","Back to home"]};
   var l=null;try{l=localStorage.getItem('idiz-lang');}catch(e){}
   if(!T[l]){var n=(navigator.language||'fr').slice(0,2).toLowerCase();l=T[n]?n:'fr';}
   document.documentElement.lang=l;
-  document.getElementById('t').innerHTML=T[l][0];
+  document.getElementById('t').textContent=T[l][0];
   document.getElementById('d').textContent=T[l][1];
   document.getElementById('b').textContent=T[l][2];
 })();

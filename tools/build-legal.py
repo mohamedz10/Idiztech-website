@@ -77,9 +77,9 @@ PRIVACY = {
 }
 
 CSS = """
-  :root{--bg:#f6f3ec;--fg:#1f1b16;--mute:#665e53;--line:#e2dccf;--soft:#efeae0;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light;
-    --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-  :root[data-theme="dark"]{--bg:#161513;--fg:#efe9de;--mute:#a39c90;--line:#2c2925;--soft:#1c1a18;--accent:#efe9de;--on-accent:#161513;color-scheme:dark}
+  :root{--bg:#ffffff;--fg:#111317;--mute:#575c66;--line:#dfe1e5;--soft:#f3f4f6;--accent:#1d3fcf;--on-accent:#fff;color-scheme:light;
+    --serif:"Sofia Sans",system-ui,sans-serif;--sans:"Sofia Sans",system-ui,-apple-system,sans-serif;--mono:"Sofia Sans",system-ui,sans-serif}
+  :root[data-theme="dark"]{--bg:#101114;--fg:#eeeff1;--mute:#a4a8b0;--line:#2d3036;--soft:#191b1f;--accent:#a3b4f7;--on-accent:#101114;color-scheme:dark}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--fg);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
@@ -91,19 +91,19 @@ CSS = """
   .tools{display:flex;align-items:center;gap:12px}
   .back{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap;transition:color .2s}
   .back:hover{color:var(--fg)}
-  .langs{display:flex;border:1px solid var(--line);border-radius:20px;padding:3px}
-  .langs button{font:400 12px/1 var(--mono);min-width:36px;min-height:32px;padding:0 8px;border-radius:16px;color:var(--mute);background:none;border:0;cursor:pointer;transition:background-color .2s,color .2s}
+  .langs{display:flex}
+  .langs button{font:400 15px/1 var(--sans);min-width:36px;min-height:32px;padding:0 8px;border-radius:16px;color:var(--mute);background:none;border:0;cursor:pointer;transition:background-color .2s,color .2s}
   .langs button:hover{color:var(--fg)}
-  .langs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+  .langs button[aria-pressed="true"]{color:var(--fg);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--accent)}
   main{padding-block:72px 96px}
   .eyebrow{font:400 14px/1.4 var(--sans);color:var(--mute)}
-  .eyebrow time{font:400 13px/1 var(--mono);font-variant-numeric:tabular-nums}
-  h1{font:400 clamp(40px,6.4vw,64px)/1.04 var(--serif);letter-spacing:-.02em;margin:16px 0 48px;text-wrap:balance}
-  h2{font:400 26px/1.2 var(--serif);margin:40px 0 12px}
+  .eyebrow time{font:400 15px/1 var(--sans);font-variant-numeric:tabular-nums}
+  h1{font:600 clamp(34px,5vw,52px)/1.04 var(--serif);letter-spacing:-.02em;margin:16px 0 48px;text-wrap:balance}
+  h2{font:600 23px/1.2 var(--serif);margin:40px 0 12px}
   p,li{color:var(--mute);max-width:42em;overflow-wrap:break-word}
   p+p{margin-top:12px}
   ul{padding-left:20px;display:grid;gap:8px;margin-top:8px}
-  strong{color:var(--fg);font-weight:500}
+  strong{color:var(--fg);font-weight:600}
   main a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .2s}
   main a:hover{color:var(--fg)}
   article[hidden]{display:none}
@@ -136,7 +136,7 @@ def page(fname, content, title_key):
 <link rel="icon" type="image/png" href="logos/idiz-tech.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>(function(){{try{{var t=localStorage.getItem('idiz-theme');if(t)document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
 <style>{CSS}</style>
 </head>
